@@ -171,7 +171,7 @@ class Run{
 			return true ;
 		} // Read()
 		
-		int Main(){
+		void Main(){
 			
 			string FileName ;
 			cout << "Please enter your file name: (if filename is 0: quit) " << endl ;

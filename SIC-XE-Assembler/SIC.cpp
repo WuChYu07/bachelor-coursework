@@ -603,7 +603,7 @@ class Run{
 			input = "" ;
 		} // Set
 		
-		bool SetFormat(){
+		void SetFormat(){
 			isInstruction = false, isLiteral  = false, isSymbol  = false, m = false, isPseudo = false ;
 		} //SetFormat()
 		
