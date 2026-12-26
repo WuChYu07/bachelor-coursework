@@ -29,7 +29,7 @@ typedef struct Content{
 	string str ;
 	string opcode ;
 } content;
-vector<content> record ; //¬ö¿ı¨C¤@¦æµ{¦¡½Xªº¸ê°T 
+vector<content> record ; //ç´€éŒ„æ¯ä¸€è¡Œç¨‹å¼ç¢¼çš„è³‡è¨Š 
 
 typedef struct Instruction{
 	string mnemonic ;
@@ -603,7 +603,7 @@ class Run{
 			location = 0 ; //LOCCTR
 			line = 0 ;
 			start = false ;
-			time = 0 ; //²Ä´X¦æ 
+			time = 0 ; //ç¬¬å¹¾è¡Œ 
 			pc = 0 ; //program counter
 			bs = "" ; //base register
 			input = "" ;
@@ -641,7 +641,7 @@ class Run{
 				
 				if( str[0] == '\t' ) str = str.substr( 1, str.length() -1 ) ;
 				
-				while( !workspace.empty() ){ //²MªÅqueue 
+				while( !workspace.empty() ){ //æ¸…ç©ºqueue 
 					vector<string> empty ;
 					swap( empty, workspace ) ;
 				} // while
@@ -649,8 +649,8 @@ class Run{
 				temp = "" ;
 				for( int i = 0 ; i < str.length() ; i++ ){	
 					if( str[i] == '\r' || str[i] == ' ' || str[i] == '\t' ){
-						if( temp == "" ) ; //¦pªG¬OªÅªº´N¤£­n¿é¥X 
-						else{ //§ä¦ì¸m  
+						if( temp == "" ) ; //å¦‚æœæ˜¯ç©ºçš„å°±ä¸è¦è¼¸å‡º 
+						else{ //æ‰¾ä½ç½®  
 							workspace.push_back(temp) ;	
 							quot = false ; 
 									 
@@ -658,7 +658,7 @@ class Run{
 								
 						temp = "" ;
 					} // if
-					else if( Delimeter( str[i] ) ) {//¬Odelimiter 
+					else if( Delimeter( str[i] ) ) {//æ˜¯delimiter 
 						if( str[i] == '\'' && quot == false ) {
 							//temp = "" ;
 							temp = temp + str[i] ;
@@ -707,12 +707,12 @@ class Run{
 				else{
 					 
 					while( record[time].str[0] == '=' ) time++ ;
-					Pass2CheckFormat() ; //³]©wFormat 
+					Pass2CheckFormat() ; //è¨­å®šFormat 
 					
 					bool RightSyntax = false ;
 					RightSyntax = CheckSyntax() ;
 					
-					SetPC() ; //³]©wPC 
+					SetPC() ; //è¨­å®šPC 
 					
 					bool did = false ;
 					if( Format1 == true || Format2 == true || Format3 == true || Format4 == true ) did = true ;
@@ -732,18 +732,18 @@ class Run{
 		} // Gettoken()
 		
 		void Pass1(){
-			//°w¹ï²Ä¤@­Ótoken¡A¥ıÀË¬d¬O¤£¬O«ü¥O¡A¬O´N¥h§ä®æ¦¡¡A¤£¬O´N¬Olabel©ñ¶itable¸Ì 
-			//­n³B²zliteral°İÃD
+			//é‡å°ç¬¬ä¸€å€‹tokenï¼Œå…ˆæª¢æŸ¥æ˜¯ä¸æ˜¯æŒ‡ä»¤ï¼Œæ˜¯å°±å»æ‰¾æ ¼å¼ï¼Œä¸æ˜¯å°±æ˜¯labelæ”¾é€²tableè£¡ 
+			//è¦è™•ç†literalå•é¡Œ
 			PassCheckFormat() ;
 			c.loc = location ;
 							
 			vector<content> tempc ;		
 			for( int i = 0 ; i < workspace.size() ; i++ ){
-				if( start == false ){ //ÁÙ¨S¶}©l¹L¡A­n§ä´M"start"
+				if( start == false ){ //é‚„æ²’é–‹å§‹éï¼Œè¦æ‰¾å°‹"start"
 					if( workspace[i] == "START" ) {
 						start = true ;
 						
-						//ºâ¦a§}¡A16Âà¦¨10¶i¦ì¡A¹Bºâ«á¦AÂà¦^16¶i¦ì 
+						//ç®—åœ°å€ï¼Œ16è½‰æˆ10é€²ä½ï¼Œé‹ç®—å¾Œå†è½‰å›16é€²ä½ 
 						string s = workspace[i+1] ;
 						int t = 0 ;
 						for( int i = s.size()-1 ; i >= 0 ; i-- ){
@@ -769,11 +769,11 @@ class Run{
 						else{
 							content ttempc ;
 							ttempc.loc = location ;
-							if( Table7[j].address == -1 ){ //¥Nªí¦³literal¦ıÁÙ¨S©w¸q¦ì¸m 
+							if( Table7[j].address == -1 ){ //ä»£è¡¨æœ‰literalä½†é‚„æ²’å®šç¾©ä½ç½® 
 								string s = Table7[j].symbol ;
 								if( s[0] == '=' ) s = s.substr( 1, s.length()-1 ) ;
 								
-								if( IsaNum(s) ){ //³£¬O¼Æ¦r´N«Ø¦¨word 
+								if( IsaNum(s) ){ //éƒ½æ˜¯æ•¸å­—å°±å»ºæˆword 
 									ttempc.str = Table7[j].symbol + "\t" + "WORD" ;
 									ttempc.opcode = s ;
 									int a = StringtoInt(s) ;
@@ -781,15 +781,15 @@ class Run{
 									SetLiteral( Table7[j].symbol, a ) ;
 									location = location + 3 ;
 								} // if
-								else{ //«Ø¦¨byte
+								else{ //å»ºæˆbyte
 									ttempc.str = Table7[j].symbol + "\t" + "BYTE" ;
 									bool isNum  = IsaNum(s) ;
 						
-									if( isNum == true ){ //¬O¼Æ¦r¥i¥Hª½±µ©ñ¤W¥h¡A¨â­Ó¼Æ¦r¥[¤@­Ólocation 
+									if( isNum == true ){ //æ˜¯æ•¸å­—å¯ä»¥ç›´æ¥æ”¾ä¸Šå»ï¼Œå…©å€‹æ•¸å­—åŠ ä¸€å€‹location 
 										location = location + (s.size()+1)/2;
 										ttempc.opcode = s ;
 									} // if
-									else { //¤£¬O¼Æ¦r´N¬O¦r¥À¡Aª½±µ±N¨C­Ó¦r¥ÀÂ½machine code«á¦X¨Ö 
+									else { //ä¸æ˜¯æ•¸å­—å°±æ˜¯å­—æ¯ï¼Œç›´æ¥å°‡æ¯å€‹å­—æ¯ç¿»machine codeå¾Œåˆä½µ 
 										location = location + s.size() ;
 										
 										string temp ;
@@ -818,7 +818,7 @@ class Run{
 					i = workspace.size() ;
 				} // else if
 				else if( FindPseudo( workspace[i] ) ){
-					//¬Opseudocodeª½±µ³B²z ¡A¥[Â½machine code 
+					//æ˜¯pseudocodeç›´æ¥è™•ç† ï¼ŒåŠ ç¿»machine code 
 					if( workspace[i] == "BYTE" ){
 						string temp = workspace[i+1] ;
 						if( temp[1] == '\'' ) {
@@ -876,7 +876,7 @@ class Run{
 							else c.opcode = "Error Syntax!" ;
 						} // if
 						else{
-							//¬Oword´NÂà¦¨6bit16¶i¦ì¡Alocationª½±µ¥[3 
+							//æ˜¯wordå°±è½‰æˆ6bit16é€²ä½ï¼Œlocationç›´æ¥åŠ 3 
 							int t = StringtoInt( workspace[i+1] ) ;
 							char s[100]={0} ;
 							sprintf(s, "%06x", t );
@@ -886,7 +886,7 @@ class Run{
 							
 					} // else if
 					else if( workspace[i] == "RESW" ){
-						//«O¯dªÅ¶¡¡A¦]¬°¬Oword©Ò¥H­n3­¿ 
+						//ä¿ç•™ç©ºé–“ï¼Œå› ç‚ºæ˜¯wordæ‰€ä»¥è¦3å€ 
  						int t = StringtoInt( workspace[i+1] ) ;
 						location = location + 3 * t ;
 						c.opcode = "-1" ;
@@ -924,24 +924,24 @@ class Run{
 						
 					} // else if
 								
-					i = workspace.size() ; //³B¸Ì§¹pseudo codeª½±µµ²§ô³o¦æ¡A¤£¥Î¦AÂ½¤F 
+					i = workspace.size() ; //è™•è£¡å®Œpseudo codeç›´æ¥çµæŸé€™è¡Œï¼Œä¸ç”¨å†ç¿»äº† 
 				} // else if
 				else if( FindResgister(workspace[i]) ) ;
 				else if( IsaNum(workspace[i]) ) ;
-				else{ //¦bstart«á­±ªºµ{¦¡½X¥i¥H¶}©l°µpass1 
+				else{ //åœ¨startå¾Œé¢çš„ç¨‹å¼ç¢¼å¯ä»¥é–‹å§‹åšpass1 
 					if( workspace[i][0] == '+' || workspace[i][0] == '#' ) ; 
-					//+¸¹¥Nªíinstruction¡A#¥Nªíimmediate addressing ¨âªÌ³£¤£¥Î©w¦ì 
+					//+è™Ÿä»£è¡¨instructionï¼Œ#ä»£è¡¨immediate addressing å…©è€…éƒ½ä¸ç”¨å®šä½ 
 					else if( FindInstruction(workspace[i]) ) ;
 					else{ //symbol 
-						if( i == 0 ){ //0ªº¥i¯à©Ê1.©w¸qsymbol or literal address 2.instruction 
-									//2¦b¤W­±³B¸Ì 
+						if( i == 0 ){ //0çš„å¯èƒ½æ€§1.å®šç¾©symbol or literal address 2.instruction 
+									//2åœ¨ä¸Šé¢è™•è£¡ 
 							if( workspace[i][0] == '=' ) {
 								string t = workspace[i] ;
 								t = t.substr( 1, t.length()-1 ) ;
 								SetLiteral( t, location ) ;
 							} // else if
 							else if( FindLiteral( workspace[i] ) ) SetLiteral( workspace[i], location ) ;
-							//¬Oliteral´N¥h³]©wliteral address 	
+							//æ˜¯literalå°±å»è¨­å®šliteral address 	
 							else{
 								
 								bool duplicate = true ;
@@ -953,7 +953,7 @@ class Run{
 								else if( workspace.size() == 1 ) c.opcode =  "Error Syntax!" ;
 								else duplicate = SetSymbol( workspace[i], location ) ;
 								
-								//duplicate =false¥Nªí­«©w¦ì
+								//duplicate =falseä»£è¡¨é‡å®šä½
 								if( duplicate == false ) {
 									c.opcode = "There is a duplicate symbol!!!" ;
 									i = workspace.size() ;
@@ -963,7 +963,7 @@ class Run{
 								
 						} // if
 						else {
-							//¦b¨ä¥L¦ì¸m¤WªºÅÜ¼Æ¬Oliteral¡A©ñtable¤¤¤£³]©waddress
+							//åœ¨å…¶ä»–ä½ç½®ä¸Šçš„è®Šæ•¸æ˜¯literalï¼Œæ”¾tableä¸­ä¸è¨­å®šaddress
 							if( workspace[i][0] == '=' ) {
 								string t = workspace[i] ;
 								t = t.substr( 1, t.length()-1 ) ;
@@ -975,7 +975,7 @@ class Run{
 								SetLiteral( k, -1 ) ;
 							} // else if
 							else{
-								SetSymbol( workspace[i], -1 ) ; //¨ä¥Lªº¦s¦¨symbol 
+								SetSymbol( workspace[i], -1 ) ; //å…¶ä»–çš„å­˜æˆsymbol 
 								//cout << "Symbol---------" << workspace[i] << endl ;
 							}
 								
@@ -1034,7 +1034,7 @@ class Run{
 				
 				string Opcode = "" ;
 				for( int i = 0 ; i < workspace.size() ; i++ ){
-					if( FindInstruction(workspace[i]) ){ //³B²zEXUTABLE INSTRUCTION
+					if( FindInstruction(workspace[i]) ){ //è™•ç†EXUTABLE INSTRUCTION
 						GetInstruction(workspace[i], Opcode) ;  
 						i = workspace.size() ;
 					} // if
@@ -1048,20 +1048,20 @@ class Run{
 				
 				string Opcode = "", Opcode1 = "", Opcode2 = "", Opcode3 = "" ;
 				for( int i = 0 ; i < workspace.size() ; i++ ){
-					if( FindInstruction(workspace[i]) ){ //³B²zEXUTABLE INSTRUCTION 
+					if( FindInstruction(workspace[i]) ){ //è™•ç†EXUTABLE INSTRUCTION 
 						GetInstruction(workspace[i], Opcode1) ;
 						
 						if( FindSymbol( workspace[i+1] ) ) GetSymbol( workspace[i+1], Opcode2 ) ;
 						else if( FindLiteral( workspace[i+1] ) ) GetLiteral( workspace[i+1], Opcode2 ) ;
 						else if( FindResgister( workspace[i+1] ) ) GetResgister( workspace[i+1], Opcode2 ) ;
 						
-						if( workspace.size() - i > 2 ){ //¥Nªí¦³²Ä¤G­Óregister
+						if( workspace.size() - i > 2 ){ //ä»£è¡¨æœ‰ç¬¬äºŒå€‹register
 							if( FindSymbol( workspace[i+2] ) ) GetSymbol( workspace[i+2], Opcode3 ) ;
 							else if( FindLiteral( workspace[i+2] ) ) GetLiteral( workspace[i+2], Opcode3 )  ;
 							else if( FindResgister( workspace[i+2] ) ) GetResgister( workspace[i+2], Opcode3 ) ;
 								 
 						} // if
-						else //¨S¦³²Ä¤G­Ó´N¸É0
+						else //æ²’æœ‰ç¬¬äºŒå€‹å°±è£œ0
 							Opcode3 = "0" ; 
 							
 						i = workspace.size() ;
@@ -1081,13 +1081,13 @@ class Run{
 					string Opcode1 = "", Opcode = "" ;
 					bool num = false, done = false ;
 					int Opcode2 = 0 ;
-					if( FindInstruction(workspace[i]) ){ //³B²zEXUTABLE INSTRUCTION 
+					if( FindInstruction(workspace[i]) ){ //è™•ç†EXUTABLE INSTRUCTION 
 						GetInstruction(workspace[i], Opcode1) ;
 						
 						if( workspace.size() - 1 == 0 )
 							record[time].opcode = Pass2Combine( Opcode1, "000" ) ;
 						else{
-								if( IsaNum( workspace[i+1] ) ){ //ª½±µ¬Oaddress 
+								if( IsaNum( workspace[i+1] ) ){ //ç›´æ¥æ˜¯address 
 									string t = workspace[i+1] ;
 									
 									int a = StringtoInt(t) ;
@@ -1118,7 +1118,7 @@ class Run{
 										done = true ;
 									} // if
 										
-									else{ //#«á­±±µsymbol 
+									else{ //#å¾Œé¢æ¥symbol 
 										if( GetIntSymbol( t, Opcode2 ) ) ;
 										else if( GetIntLiteral( t, Opcode2 ) ) ;
 										else t = "Undefine Symbol!" ;
@@ -1164,13 +1164,13 @@ class Run{
 				for( int i = 0 ; i < workspace.size() ; i++ ){
 					string Opcode1 = "", Opcode = "", Opcode2 = "" ;
 					bool num = false, done = false ;
-					if( FindInstruction(workspace[i]) ){ //³B²zEXUTABLE INSTRUCTION 
+					if( FindInstruction(workspace[i]) ){ //è™•ç†EXUTABLE INSTRUCTION 
 						GetInstruction(workspace[i], Opcode1) ;
 						
 						if( workspace.size() - i == 0 ) 
 							record[time].opcode = Pass2Combine( Opcode1, "0000" ) ;
 						else{
-							if( IsaNum( workspace[i+1] ) ){ //ª½±µ¬Oaddress 
+							if( IsaNum( workspace[i+1] ) ){ //ç›´æ¥æ˜¯address 
 								string t = workspace[i] ;
 								
 								int a = StringtoInt(t) ;
@@ -1201,7 +1201,7 @@ class Run{
 									record[time].opcode = Pass2Combine( Opcode1, temp ) ;
 									done = true ;
 								} // if
-								else{ //#«á­±±µsymbol 
+								else{ //#å¾Œé¢æ¥symbol 
 									
 									if( GetIntSymbol( t, a ) ) ;
 									else if( GetIntLiteral( t, a ) ) ;
@@ -1332,7 +1332,7 @@ class Run{
 				else if( workspace[i] == "x" ) X = true ;
 			} // for
 			
-			if( I == false && N == false ){ //¨S¦³immediate adreesing or indirect addressing´N³]¦¨SICXE 
+			if( I == false && N == false ){ //æ²’æœ‰immediate adreesing or indirect addressingå°±è¨­æˆSICXE 
 				I = true ;
 				N = true ;
 			} // if
@@ -1367,9 +1367,9 @@ class Run{
 			return t ;
 		} // Change2to16
 		
-		bool Delimeter( char temp ){//¬°ÀË¬d¼ĞÂI©²¸¹(¦r¦ê) 
+		bool Delimeter( char temp ){//ç‚ºæª¢æŸ¥æ¨™é»åºœè™Ÿ(å­—ä¸²) 
 			string tt ;
-			tt.append( 1, temp ) ; //±N¦r¤¸Âà¦r¦ê 
+			tt.append( 1, temp ) ; //å°‡å­—å…ƒè½‰å­—ä¸² 
 			for( int i = 0 ; i < Table4.size() ; i++ ){
 				if( tt == Table4[i] ) return true ;
 					
@@ -1378,7 +1378,7 @@ class Run{
 			return false ;
 		} // Check()
 		
-		bool Delimeter( string temp ){//¬°ÀË¬d¼ĞÂI©²¸¹(¦r¦ê) 
+		bool Delimeter( string temp ){//ç‚ºæª¢æŸ¥æ¨™é»åºœè™Ÿ(å­—ä¸²) 
 			for( int i = 0 ; i < Table4.size() ; i++ ){
 				if( temp == Table4[i] ) return true ;
 					
@@ -1389,10 +1389,10 @@ class Run{
 		
 		bool FindInstruction( string str ){
 			bool find = false ;
-			//³B¸Ì«ü¥O
+			//è™•è£¡æŒ‡ä»¤
 			if( str[0] == '+' ) str = str.substr( 1, str.length()-1 ) ; 
 			string strlow = str ;
-			for( int i = 0 ; i < str.length() ; i++ ){ //±N¦r¦êÂà¬°¤p¼g 
+			for( int i = 0 ; i < str.length() ; i++ ){ //å°‡å­—ä¸²è½‰ç‚ºå°å¯« 
 				strlow[i] = tolower(str[i]) ;
 			} // for
 					
@@ -1414,11 +1414,11 @@ class Run{
 		
 		bool GetInstruction( string str, string &op ){
 			bool find = false ;
-			//³B¸Ì«ü¥O 
+			//è™•è£¡æŒ‡ä»¤ 
 			if( str[0] == '+' ) str = str.substr( 1, str.length()-1 ) ;
 				
 			string strlow = str ;
-			for( int i = 0 ; i < str.length() ; i++ ){ //±N¦r¦êÂà¬°¤p¼g 
+			for( int i = 0 ; i < str.length() ; i++ ){ //å°‡å­—ä¸²è½‰ç‚ºå°å¯« 
 				strlow[i] = tolower(str[i]) ;
 			} // for
 			
@@ -1445,11 +1445,11 @@ class Run{
 			bool set = false ;
 			while( set == false ){
 					
-				if( Table5[sum].symbol.empty() ){ //¬OªÅ®æª½±µ©ñ¤Jtable 
+				if( Table5[sum].symbol.empty() ){ //æ˜¯ç©ºæ ¼ç›´æ¥æ”¾å…¥table 
 					return false ;
 					
 				} // if
-				else if( Table5[sum].symbol == str ){ //¦³³o­Ósymbol 	
+				else if( Table5[sum].symbol == str ){ //æœ‰é€™å€‹symbol 	
 					set = true ;
 					return true ;
 					
@@ -1472,14 +1472,14 @@ class Run{
 			bool set = false ;
 			while( set == false ){
 				 
-				if( Table5[sum].symbol.empty() ){ //¬OªÅ®æª½±µ©ñ¤Jtable 
+				if( Table5[sum].symbol.empty() ){ //æ˜¯ç©ºæ ¼ç›´æ¥æ”¾å…¥table 
 					Table5[sum].symbol = str ;
 					Table5[sum].address = loc ;
 					set = true ;
 					return true ;
 					
 				} // if
-				else if( Table5[sum].symbol == str ){ //¦³¤@¼Ëªºsymbol¥Nªí­«©w¸q 	
+				else if( Table5[sum].symbol == str ){ //æœ‰ä¸€æ¨£çš„symbolä»£è¡¨é‡å®šç¾© 	
 					set = true ;
 					
 					if( Table5[sum].address == -1 ){
@@ -1509,7 +1509,7 @@ class Run{
 				
 			bool set = false ;
 			while( set == false ){
-				if( Table5[sum].symbol == str ){ //¤w¸g¦s¦b¥Nªí­«©w¸q 	
+				if( Table5[sum].symbol == str ){ //å·²ç¶“å­˜åœ¨ä»£è¡¨é‡å®šç¾© 	
 					set = true ;
 					if( Table5[sum].address >= 0 ){
 						
@@ -1550,7 +1550,7 @@ class Run{
 					} // if
 					else{
 						op = -1 ;
-						return false ; //-1¬O¨S¦³©w¸q 
+						return false ; //-1æ˜¯æ²’æœ‰å®šç¾© 
 					} // else
 					return true ;
 					
@@ -1595,7 +1595,7 @@ class Run{
 			bool set = false ;
 			while( set == false ){
 					
-				if( Table7[sum].symbol.empty() ){ //¬OªÅ®æª½±µ©ñ¤Jtable 
+				if( Table7[sum].symbol.empty() ){ //æ˜¯ç©ºæ ¼ç›´æ¥æ”¾å…¥table 
 					Table7[sum].symbol = str ;
 					Table7[sum].address = loc ;
 					
@@ -1666,7 +1666,7 @@ class Run{
 					} // if
 					else{
 						op = -1 ;
-						return false ; //-1¬O¨S¦³©w¸q 
+						return false ; //-1æ˜¯æ²’æœ‰å®šç¾© 
 					} // else
 					
 				} // if
@@ -1690,7 +1690,7 @@ class Run{
 		
 		bool FindResgister( string str ){
 			string strb = str ;
-			for( int i = 0 ; i < str.length() ; i++ ){ //±N¦r¦êÂà¬°¤j¼g 
+			for( int i = 0 ; i < str.length() ; i++ ){ //å°‡å­—ä¸²è½‰ç‚ºå¤§å¯« 
 				strb[i] = toupper(str[i]) ;
 			} // for
 			
@@ -1707,7 +1707,7 @@ class Run{
 		
 		bool GetResgister( string str, string &op ){
 			string strb = str ;
-			for( int i = 0 ; i < str.length() ; i++ ){ //±N¦r¦êÂà¬°¤p¼g 
+			for( int i = 0 ; i < str.length() ; i++ ){ //å°‡å­—ä¸²è½‰ç‚ºå°å¯« 
 				strb[i] = toupper(str[i]) ;
 			} // for
 			
@@ -1729,7 +1729,7 @@ class Run{
 		
 		bool GetIntResgister( string str, int &op ){
 			string strlow = str ;
-			for( int i = 0 ; i < str.length() ; i++ ){ //±N¦r¦êÂà¬°¤p¼g 
+			for( int i = 0 ; i < str.length() ; i++ ){ //å°‡å­—ä¸²è½‰ç‚ºå°å¯« 
 				strlow[i] = toupper(str[i]) ;
 			} // for
 			
@@ -1746,7 +1746,7 @@ class Run{
 		
 		bool CheckSyntax(){
 			int ins = 0, space = workspace.size() ;
-			for( int i = 0 ; i < workspace.size() ; i++ ){ //ÀË¬d¤åªk 
+			for( int i = 0 ; i < workspace.size() ; i++ ){ //æª¢æŸ¥æ–‡æ³• 
 				string s = workspace[i] ;
 				int l = s.length() ;
 				//cout << s << endl;
@@ -1787,7 +1787,7 @@ class Run{
 			if( isImm == true || isSymbol == true || isAddress == true || isLiteral == true ) m = true ;
 			
 			int size = space - ins ;
-			//ÀË¬d®æ¦¡(¤£¥Î³B¸Ìpseudo code) 
+			//æª¢æŸ¥æ ¼å¼(ä¸ç”¨è™•è£¡pseudo code) 
 			if( Format1 == true ){
 				if( workspace.size() <= 2 && isInstruction == true ) ;
 				else {

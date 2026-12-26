@@ -4,9 +4,9 @@ using namespace std;
 
 class Inserttionsort{
 	/*
-	Insertion Sort:±N¥¼±Æ§Ç°Ïªº²Ä¤@µ§¥¿½T´¡¤J¤w±Æ§Ç°Ï¤¤
-	Worst case(¶¶§ÇÄA¨ì): comparsion/move: O(n^2)  
-	Best case(±Æ¦n¶¶§Ç): comparsion/move: O(n)
+	Insertion Sort:å°‡æœªæ’åºå€çš„ç¬¬ä¸€ç­†æ­£ç¢ºæ’å…¥å·²æ’åºå€ä¸­
+	Worst case(é †åºé¡›åˆ°): comparsion/move: O(n^2)  
+	Best case(æ’å¥½é †åº): comparsion/move: O(n)
 	*/
 
 	int A[10] = { 2, 4, 8, 10, 1, 3, 5, 7, 9, 0 } ;
@@ -15,7 +15,7 @@ class Inserttionsort{
 	public:
 		
 		void inserttionsort(){
-			for( int unsorted = 1 ; unsorted < 10 ; ++unsorted ){ //n-1¦^¦X 
+			for( int unsorted = 1 ; unsorted < 10 ; ++unsorted ){ //n-1å›åˆ 
 				cout << "------------------------------orgin" << endl;
 				Display() ;
 				cout << "------------------------------" << endl;

@@ -16,17 +16,17 @@
 # include <stdlib.h>
 using namespace std;
 
-struct Node { // ¸`ÂI 
+struct Node { // ç¯€é» 
   string name ;
   string type ;
   Node *parent ;
   Node *left ;
   Node *right ;
-  vector<string> parameters ; // »İ­nªº°Ñ¼Æ
-  vector<Node * > function ; // ­n°õ¦æªºfunction
+  vector<string> parameters ; // éœ€è¦çš„åƒæ•¸
+  vector<Node * > function ; // è¦åŸ·è¡Œçš„function
 };
 
-struct Token{ // ¤@­Ótoken
+struct Token{ // ä¸€å€‹token
   string name  ; 
   int start  ;
   int end  ; 
@@ -37,10 +37,10 @@ struct Token{ // ¤@­Ótoken
 
 typedef Node * NodePtr ;
 
-typedef struct Defined_Table{ // ¦s³Q©w¸q¹LªºªF¦è 
+typedef struct Defined_Table{ // å­˜è¢«å®šç¾©éçš„æ±è¥¿ 
   string name ;
   string type ;
-  vector<string> parameter1 ; // °Ñ¼Æ­Ó¼Æ
+  vector<string> parameter1 ; // åƒæ•¸å€‹æ•¸
   vector<string> parameter2 ; 
   vector<NodePtr> behavior ;
   Node * origin ; 
@@ -51,15 +51,15 @@ typedef struct Defined_Table{ // ¦s³Q©w¸q¹LªºªF¦è
 vector<Table> table ;
 
 typedef struct LPinfo{
-  bool quote ; // «e­±¦³¨S¦³¤Ş¸¹ 
-  bool dot ; // ³oÁû°Ï¬q¸Ì¦³¨S¦³³rÂI
-  int LP_pos ; // ¥ª¬A¸¹ªº¦ì¸m 
+  bool quote ; // å‰é¢æœ‰æ²’æœ‰å¼•è™Ÿ 
+  bool dot ; // é€™é¡†å€æ®µè£¡æœ‰æ²’æœ‰é€—é»
+  int LP_pos ; // å·¦æ‹¬è™Ÿçš„ä½ç½® 
   
 } LP ;
 
 NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table> local_table, string & FuncType ) ;
 
-double Rounding( double num, int index ) {// ¥|±Ë¤­¤J¥Î
+double Rounding( double num, int index ) {// å››æ¨äº”å…¥ç”¨
   bool isNegative = false; // whether is negative number or not
 
   if ( num < 0 ) {// if this number is negative, then convert to positive number
@@ -78,18 +78,18 @@ double Rounding( double num, int index ) {// ¥|±Ë¤­¤J¥Î
   return num;
 } // Rounding() 
 
-string TypeCheck( string str, Token & token ) { // ½T»{type 
+string TypeCheck( string str, Token & token ) { // ç¢ºèªtype 
 
-  if ( str == "(" ) { // ¥ª¬A¸¹
+  if ( str == "(" ) { // å·¦æ‹¬è™Ÿ
     return "LP" ; 
   } // if
-  else if ( str == ")" ) { // ¥ª¬A¸¹
+  else if ( str == ")" ) { // å·¦æ‹¬è™Ÿ
     return "RP" ; 
   } // else if
-  else if ( str == "." ) { // ¥ª¬A¸¹
+  else if ( str == "." ) { // å·¦æ‹¬è™Ÿ
     return "DOT" ; 
   } // else if	
-  else if ( str == "nil" || str == "#f" ) { // ¥ª¬A¸¹
+  else if ( str == "nil" || str == "#f" ) { // å·¦æ‹¬è™Ÿ
     token.name = "nil" ;
     return "NIL" ; 
   } // else if
@@ -150,7 +150,7 @@ string TypeCheck( string str, Token & token ) { // ½T»{type
 
 } // TypeCheck()
 
-bool Atom( Token token ) { // §PÂ_¬O¤£¬OATOM
+bool Atom( Token token ) { // åˆ¤æ–·æ˜¯ä¸æ˜¯ATOM
   if ( token.type == "SYMBOL" ) 
     return true ;
   else if ( token.type == "INT" )
@@ -176,12 +176,12 @@ bool Parameter( char Char, bool & quote, bool & comment, bool & ChangeLine, int 
     if ( !quote && Char == '\"' ) quote = true ;  
     else if ( quote && Char == '\"' ) quote = false ; 
     else if ( quote && Char == '\n' ) {
-      // ¦r¦ê¨ì¤@¿ì´«¦æ
+      // å­—ä¸²åˆ°ä¸€è¾¦æ›è¡Œ
       error = 3 ;
       return false ;
     } // else if
     else if ( quote && Char == ';' ) return true ; 
-    else { // ¨S¦³µù¸Ñªº±¡ªpoint¤U¹J¨ì¬A¸¹ 
+    else { // æ²’æœ‰è¨»è§£çš„æƒ…æ³ointä¸‹é‡åˆ°æ‹¬è™Ÿ 
       if ( Char == ';' ) comment = true ;  
       else if ( Char == '\n' ) ChangeLine = true ;
         
@@ -193,8 +193,8 @@ bool Parameter( char Char, bool & quote, bool & comment, bool & ChangeLine, int 
     return false ;
 } // Parameter()
 
-bool IsSep( char alpha, bool & QTE, int & error, bool & comment, bool & changeL ) { // ¬O¤£¬Oseperator
-  // QTE->¤Ş¸¹, R-¬A¸¹¼Æ¶q, error->¿ù»~¥N½X, comment->µù¸Ñ, RP->¥k¬A¸¹ 
+bool IsSep( char alpha, bool & QTE, int & error, bool & comment, bool & changeL ) { // æ˜¯ä¸æ˜¯seperator
+  // QTE->å¼•è™Ÿ, R-æ‹¬è™Ÿæ•¸é‡, error->éŒ¯èª¤ä»£ç¢¼, comment->è¨»è§£, RP->å³æ‹¬è™Ÿ 
    
   if ( alpha == ' ' || alpha == '(' || alpha == ')' || alpha == '\'' ||
        alpha == '\"' || alpha == ';' || alpha == '\n' ) {
@@ -205,8 +205,8 @@ bool IsSep( char alpha, bool & QTE, int & error, bool & comment, bool & changeL 
       QTE = false ;
     } // else if
     else if ( QTE == true && alpha == '\n' ) {
-      // Åª¦r¦ê®É¹J¨ìªº2ºØª¬ªp
-      // 1-´«¦æ(eof¦b¥~­±¸Ñ¨M), 2-;µù¸Ñ
+      // è®€å­—ä¸²æ™‚é‡åˆ°çš„2ç¨®ç‹€æ³
+      // 1-æ›è¡Œ(eofåœ¨å¤–é¢è§£æ±º), 2-;è¨»è§£
       
       error = 3 ;
       return false ;
@@ -214,7 +214,7 @@ bool IsSep( char alpha, bool & QTE, int & error, bool & comment, bool & changeL 
     else if ( QTE == true && alpha == ';' ) {
       return true ;
     } // else if
-    else { // ¨S¦³µù¸Ñªº±¡ªp¤U¹J¨ì¬A¸¹ 
+    else { // æ²’æœ‰è¨»è§£çš„æƒ…æ³ä¸‹é‡åˆ°æ‹¬è™Ÿ 
       if ( alpha == ';' ) {
         comment = true ;
       } // else if
@@ -232,16 +232,16 @@ bool IsSep( char alpha, bool & QTE, int & error, bool & comment, bool & changeL 
 
 Token GetToken( int & err, bool & eof, int & line, int & column, string & next, bool & changeL,
                 vector<Token> a, bool & Fline ) {
-  // next->¤U¤@­Ó¦rªº¶}ÀY
-  // changeL->¬O§_´«¦æ¤F(¥D­n¥Î¨Ó³B²z¿ù»~«áÅª¦æ), Fline->§PÂ_¸Ó¦æ¬O§_­n¥[¤@ ex: 3\n  
+  // next->ä¸‹ä¸€å€‹å­—çš„é–‹é ­
+  // changeL->æ˜¯å¦æ›è¡Œäº†(ä¸»è¦ç”¨ä¾†è™•ç†éŒ¯èª¤å¾Œè®€è¡Œ), Fline->åˆ¤æ–·è©²è¡Œæ˜¯å¦è¦åŠ ä¸€ ex: 3\n  
   char alpha = '\0' ;
   string setn = "\0" ;
-  int q = 0 ; // ¤Ş¸¹­Ó¼Æ 
-  bool fspace = true, comment = false, qte = false ; // Fspace->«eªÅ¥Õ, comment->µù¸Ñ, QTE->¤Ş¸¹, R->¥k¬A¸¹¦b¦r«á­± 
+  int q = 0 ; // å¼•è™Ÿå€‹æ•¸ 
+  bool fspace = true, comment = false, qte = false ; // Fspace->å‰ç©ºç™½, comment->è¨»è§£, QTE->å¼•è™Ÿ, R->å³æ‹¬è™Ÿåœ¨å­—å¾Œé¢ 
   Token tmp ;
 
 
-  if ( next != "\0" && err == 0 ) { // ¤W¦¸Åª¨ìªºsep
+  if ( next != "\0" && err == 0 ) { // ä¸Šæ¬¡è®€åˆ°çš„sep
     //cout << "0********************" << next  << endl;
     if ( next == "(" ) {
     	//cout << "0.1********************" << endl;
@@ -275,7 +275,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
         column = column + 1 ;
         next = "\0" ;
       } // if
-      else { // 3\n¦æ¤£ÅÜ 
+      else { // 3\nè¡Œä¸è®Š 
       //cout << "0.44********************" << endl;
         if ( Fline == true ) {
           line = 1 ;
@@ -285,7 +285,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
 
         column = 1 ;
         Fline = false ;
-        changeL = false ; // ­n§â¤W¤@­ÓÅª¨ì´«¦æªº«áªG¸Ñ¨M 
+        changeL = false ; // è¦æŠŠä¸Šä¸€å€‹è®€åˆ°æ›è¡Œçš„å¾Œæœè§£æ±º 
         next = "\0" ; 
       } // else
 
@@ -321,14 +321,14 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
     if ( alpha == '' ) { // eof
     //cout << "1*****************" << endl;
       eof = true ;
-      if ( qte == true ) { // ¦b¦³¤Ş¸¹ªº±¡ªp¤U¹J¨ìeof
+      if ( qte == true ) { // åœ¨æœ‰å¼•è™Ÿçš„æƒ…æ³ä¸‹é‡åˆ°eof
         err = 3 ;
         return tmp ; 
       } // if
-      else if ( comment == true ) { // ¹J¨ìeof«e­±¦³µù¸Ñ
+      else if ( comment == true ) { // é‡åˆ°eofå‰é¢æœ‰è¨»è§£
         return tmp ; 
       } // else if 
-      else if ( setn != "\0" ) { // ¹J¨ìeof«e¦³¿W¨ì¦r¦ê
+      else if ( setn != "\0" ) { // é‡åˆ°eofå‰æœ‰ç¨åˆ°å­—ä¸²
         err = 0 ;
         tmp.end = column - 1 ;
         tmp.line = line ;
@@ -337,15 +337,15 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
 
         return tmp ;
       } // else if
-      else { // ª½±µEOF
+      else { // ç›´æ¥EOF
         err = 4 ; 
         return tmp ;
       } // else if 
     } // if
-    else if ( ( alpha == ' ' || alpha == '\n' ) && fspace == true  ) { // «eªÅ¥Õ©|¥¼Åª§¹
+    else if ( ( alpha == ' ' || alpha == '\n' ) && fspace == true  ) { // å‰ç©ºç™½å°šæœªè®€å®Œ
     //cout << "2*****************" << endl;
-      if ( alpha == '\n'  ) { // ¹J¨ì´«¦æ 	
-        if ( Fline == true  ) { // ´«·sªº¡A¦ı¬O¨º¦æ¥u¦³«e¤@­Ó¥Îªºtoken ex->3\n
+      if ( alpha == '\n'  ) { // é‡åˆ°æ›è¡Œ 	
+        if ( Fline == true  ) { // æ›æ–°çš„ï¼Œä½†æ˜¯é‚£è¡Œåªæœ‰å‰ä¸€å€‹ç”¨çš„token ex->3\n
           line = 1 ;
           column = 0 ;
           Fline = false ; 
@@ -358,9 +358,9 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
       } // if
       
     } // else if
-    else if ( err != 0 ) { // ¹J¨ì¿ù»~±N«á­±Åª§¹
+    else if ( err != 0 ) { // é‡åˆ°éŒ¯èª¤å°‡å¾Œé¢è®€å®Œ
     //cout << "3*****************" << endl;
-      if ( alpha == '\n' ) { // ¹J¨ì´«¦æ 
+      if ( alpha == '\n' ) { // é‡åˆ°æ›è¡Œ 
         line = 1 ;
         column = 0 ;
         err = 0 ;
@@ -368,10 +368,10 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
         fspace = true ;
       } // if  
     } // else if 
-    else if ( comment == true  ) { // ¹J¨ìµù¸Ñ­nÅª¨ì´«¦æ²Å¸¹ 
+    else if ( comment == true  ) { // é‡åˆ°è¨»è§£è¦è®€åˆ°æ›è¡Œç¬¦è™Ÿ 
     //cout << "4*****************" << endl;
-      if ( alpha == '\n' ) { // ¹J¨ì´«¦æ
-        if ( Fline == true  ) { // ´«·sªº¡A¦ı¬O¨º¦æ¥u¦³«e¤@­Ó¥Îªºtoken ex->3\n 
+      if ( alpha == '\n' ) { // é‡åˆ°æ›è¡Œ
+        if ( Fline == true  ) { // æ›æ–°çš„ï¼Œä½†æ˜¯é‚£è¡Œåªæœ‰å‰ä¸€å€‹ç”¨çš„token ex->3\n 
           line = 1 ;
           column = 0 ;
           Fline = false ;
@@ -390,10 +390,10 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
       if ( alpha != ';' )
         Fline = false ;
       
-      if ( IsSep( alpha, qte, err, comment, changeL ) == true && fspace == true ) { // ²Ä¤@­Óª½±µ¹J¨ìseperator
+      if ( IsSep( alpha, qte, err, comment, changeL ) == true && fspace == true ) { // ç¬¬ä¸€å€‹ç›´æ¥é‡åˆ°seperator
       //cout << "5.2*****************" << endl;
         fspace = false ;
-        if ( alpha == ')' || alpha == '\'' ) { // ³o¨âºØª½±µ¦^¶Ç 
+        if ( alpha == ')' || alpha == '\'' ) { // é€™å…©ç¨®ç›´æ¥å›å‚³ 
           setn = alpha ;
           tmp.start = column ;
           tmp.end = column ;
@@ -412,10 +412,10 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
           tmp.start = column ;
         } // else if 
       } // if 
-      else { // ­nµ²§ô³o¦¸Åª¦r¦ê¤F
+      else { // è¦çµæŸé€™æ¬¡è®€å­—ä¸²äº†
       //cout << "5.4*****************" << endl;
         fspace = false ;
-        if ( IsSep( alpha, qte, err, comment, changeL ) == true ) { // ¹J¨ìseperator
+        if ( IsSep( alpha, qte, err, comment, changeL ) == true ) { // é‡åˆ°seperator
 		//cout << "5.42*****************" << endl; 
 
           if ( setn == "(" && ( alpha == ' ' || alpha == '\n' ) ) {
@@ -433,18 +433,18 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
             column = column + 1 ;
             return tmp ;
           } // else if
-          else if ( setn == "(" && alpha != ')' ) { // ( + ¨ä¥Lsep 
+          else if ( setn == "(" && alpha != ')' ) { // ( + å…¶ä»–sep 
             tmp.end = tmp.start  ;
             tmp.line = line ;
             tmp.name = "(" ;
             tmp.type = TypeCheck( setn, tmp ) ;
 
-            // ¤£¬O³o¨âªÌ¦Ó¬O±µ¤U¨Ó·|¥Î¨ì 
+            // ä¸æ˜¯é€™å…©è€…è€Œæ˜¯æ¥ä¸‹ä¾†æœƒç”¨åˆ° 
             next = alpha ;
             return tmp ;
           } // else if 
-          else if ( alpha == '\"' && q == 1 && setn[setn.size() - 1] != '\\' ) { // string µ²§ô
-            // setn[setn.size() - 1] != '\\'-> ¨¾¤î \"ªº¥X²{ 
+          else if ( alpha == '\"' && q == 1 && setn[setn.size() - 1] != '\\' ) { // string çµæŸ
+            // setn[setn.size() - 1] != '\\'-> é˜²æ­¢ \"çš„å‡ºç¾ 
             setn = setn + alpha ; // "1 + " = "1"
             
             tmp.end = column ;
@@ -456,7 +456,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
             return tmp ;
           } // else if
           else if ( qte == true ) {
-            if ( alpha == '\n' ) { // ¤Ş¸¹¤¤¹J¨ì´«¦æ
+            if ( alpha == '\n' ) { // å¼•è™Ÿä¸­é‡åˆ°æ›è¡Œ
               err = 3 ;
               return tmp ; 
             } // if
@@ -464,7 +464,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
               setn = setn + alpha ;
             } // else  
           } // else if
-          else { // §ä¨ì¨Ã¦^¶Ç 
+          else { // æ‰¾åˆ°ä¸¦å›å‚³ 
             next = alpha ;
             tmp.end = column - 1  ;
             tmp.line = line ;
@@ -474,7 +474,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
             return tmp ;
           } // else
         } // if
-        else if ( setn == "(" && alpha != ')' ) { // ( + «Dsep
+        else if ( setn == "(" && alpha != ')' ) { // ( + ésep
 		//cout << "5.44*****************" << endl; 
           tmp.end = tmp.start ;
           tmp.line = line ;
@@ -484,10 +484,10 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
           next = alpha ;
           return tmp ;
         } // else if 
-        else if ( qte == true ) { // ¤Ş¸¹¤¤ 
+        else if ( qte == true ) { // å¼•è™Ÿä¸­ 
         //cout << "5.46*****************" << endl;
              
-          if ( alpha == '\n' ) { // ¤Ş¸¹¤¤¹J¨ì´«¦æ
+          if ( alpha == '\n' ) { // å¼•è™Ÿä¸­é‡åˆ°æ›è¡Œ
             err = 3 ;
             return tmp ; 
           } // if
@@ -497,7 +497,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
         } // else if
         else {
           //cout << "5.48********************** " << alpha << " " << column << endl;
-          if ( setn == "\0" ) { // ²Ä¤@­Ó¦r¤¸  
+          if ( setn == "\0" ) { // ç¬¬ä¸€å€‹å­—å…ƒ  
             setn = alpha ;
             tmp.start = column ;
           } // if
@@ -514,14 +514,14 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
 
  
   eof = true ;
-  if ( qte == true ) { // ¦b¦³¤Ş¸¹ªº±¡ªp¤U¹J¨ìeof
+  if ( qte == true ) { // åœ¨æœ‰å¼•è™Ÿçš„æƒ…æ³ä¸‹é‡åˆ°eof
     err = 3 ;
     return tmp ; 
   } // if
-  else if ( comment == true ) { // ¹J¨ìeof«e­±¦³µù¸Ñ
+  else if ( comment == true ) { // é‡åˆ°eofå‰é¢æœ‰è¨»è§£
     return tmp ; 
   } // else if 
-  else if ( setn != "\0" ) { // ¹J¨ìeof«e¦³¿W¨ì¦r¦ê
+  else if ( setn != "\0" ) { // é‡åˆ°eofå‰æœ‰ç¨åˆ°å­—ä¸²
     tmp.end = column - 1 ;
     tmp.line = line ;
     tmp.name = setn ;
@@ -529,7 +529,7 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
 
     return tmp ;
   } // else if
-  else { // ª½±µeof
+  else { // ç›´æ¥eof
     err = 4 ; 
   } // else
 
@@ -538,26 +538,26 @@ Token GetToken( int & err, bool & eof, int & line, int & column, string & next, 
 
 bool IsSExp( vector<Token> & a, int & err, bool & eof, int & line, int & column,  string & nextSep,
              bool & changeL, bool & Fline ) {
-  // list->¤@­Ósexp,  err->¿ù»~¥N½X, eof->eof¬O§_¥X²{, last->¤W¤@­Ótoken, line->¦æ¼Æ, column->¦r¤¸¼Æ 
-  // nextSep->¤U¤@­Óseperatorªº¶}ÀY 
-  // §PÂ_¬O§_¬OSExp¨Ã¥B½T»{¦³µL¿ù»~ªºµo¥Í
+  // list->ä¸€å€‹sexp,  err->éŒ¯èª¤ä»£ç¢¼, eof->eofæ˜¯å¦å‡ºç¾, last->ä¸Šä¸€å€‹token, line->è¡Œæ•¸, column->å­—å…ƒæ•¸ 
+  // nextSep->ä¸‹ä¸€å€‹seperatorçš„é–‹é ­ 
+  // åˆ¤æ–·æ˜¯å¦æ˜¯SExpä¸¦ä¸”ç¢ºèªæœ‰ç„¡éŒ¯èª¤çš„ç™¼ç”Ÿ
   Token next ;
   
   next = GetToken( err, eof, line, column, nextSep, changeL, a, Fline ) ;
 
   if ( eof == true && err == 4 ) {
-    // Åªtoken®É¹J¨ìeof
+    // è®€tokenæ™‚é‡åˆ°eof
 
     return false ;
   } // if
   else if ( err == 0 && Atom( next ) == true  ) {
-    // ¥u¦³atom   	
+    // åªæœ‰atom   	
 
     a.push_back( next ) ;
     return true ;
   } // else if
   else if ( err == 0 && next.type == "LP" ) {
-    // ¶}ÀY¬OLP 
+    // é–‹é ­æ˜¯LP 
 
     a.push_back( next ) ;
     if ( IsSExp( a, err, eof, line, column, nextSep, changeL, Fline ) == true ) {
@@ -611,7 +611,7 @@ bool IsSExp( vector<Token> & a, int & err, bool & eof, int & line, int & column,
     } // else
   } // else if
   else if ( err == 0 && next.type == "QUOTE" ) {
-    // ¶}ÀY¬O QUOTE 
+    // é–‹é ­æ˜¯ QUOTE 
     a.push_back( next ) ;
     if ( IsSExp( a, err, eof, line, column, nextSep, changeL, Fline ) == true ) {
 
@@ -638,8 +638,8 @@ bool IsSExp( vector<Token> & a, int & err, bool & eof, int & line, int & column,
 } // IsSExp()
 
 void ReadSExp( vector<Token> & a, int & err, bool & eof, int & line, int & column, string & nextSep, bool & changeL, bool & Fline  ) {              
-  // ³z¹L IsSEep®³¨ì¤@­Ós-expression
-  IsSExp( a, err, eof, line, column, nextSep, changeL, Fline ) ;// ¬O§_²Å¦X¤åªk
+  // é€é IsSEepæ‹¿åˆ°ä¸€å€‹s-expression
+  IsSExp( a, err, eof, line, column, nextSep, changeL, Fline ) ;// æ˜¯å¦ç¬¦åˆæ–‡æ³•
   /*
   if ( err == 0 ) {
     for ( int i = 0; i <= list.size() - 1 ; i++ )
@@ -651,16 +651,16 @@ void ReadSExp( vector<Token> & a, int & err, bool & eof, int & line, int & colum
 } // ReadSExp()
 /* 
 Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof,  string & nextToken, bool & changeL, bool & Fline ) {
-  // nextToken->¤U¤@­Ó¦rªº¶}ÀY
-  // changeL->¬O§_´«¦æ¤F(¥D­n¥Î¨Ó³B²z¿ù»~«áÅª¦æ), Fline->§PÂ_¸Ó¦æ¬O§_­n¥[¤@ ex: 3\n  
+  // nextToken->ä¸‹ä¸€å€‹å­—çš„é–‹é ­
+  // changeL->æ˜¯å¦æ›è¡Œäº†(ä¸»è¦ç”¨ä¾†è™•ç†éŒ¯èª¤å¾Œè®€è¡Œ), Fline->åˆ¤æ–·è©²è¡Œæ˜¯å¦è¦åŠ ä¸€ ex: 3\n  
   char alpha = '\0' ;
   string setn = "\0" ;
-  int q = 0 ; // ¤Ş¸¹­Ó¼Æ 
-  bool space = true, comment = false, qte = false ; // space->«eªÅ¥Õ, comment->µù¸Ñ, QTE->¤Ş¸¹, R->¥k¬A¸¹¦b¦r«á­± 
+  int q = 0 ; // å¼•è™Ÿå€‹æ•¸ 
+  bool space = true, comment = false, qte = false ; // space->å‰ç©ºç™½, comment->è¨»è§£, QTE->å¼•è™Ÿ, R->å³æ‹¬è™Ÿåœ¨å­—å¾Œé¢ 
   Token temp ;
 
 
-  if ( nextToken != "\0" && err == 0 ) { // ¤W¦¸Åª¨ìªºsep
+  if ( nextToken != "\0" && err == 0 ) { // ä¸Šæ¬¡è®€åˆ°çš„sep
     if ( nextToken == "(" ) {
       temp.start = column ;
       space = false ;
@@ -688,7 +688,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
         column = column + 1 ;
         nextToken = "\0" ;
       } // if
-      else { // 3\n¦æ¤£ÅÜ 
+      else { // 3\nè¡Œä¸è®Š 
         if ( Fline == true ) {
           line = 1 ;
         } // if
@@ -697,7 +697,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
         column = 1 ;
         Fline = false ;
-        changeL = false ; // ­n§â¤W¤@­ÓÅª¨ì´«¦æªº«áªG¸Ñ¨M 
+        changeL = false ; // è¦æŠŠä¸Šä¸€å€‹è®€åˆ°æ›è¡Œçš„å¾Œæœè§£æ±º 
         nextToken = "\0" ; 
       } // else
 
@@ -731,14 +731,14 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
     if ( alpha == '' ) { // eof
       eof = true ;
-      if ( qte == true ) { // ¦b¦³¤Ş¸¹ªº±¡ªpoint¤U¹J¨ìeof
+      if ( qte == true ) { // åœ¨æœ‰å¼•è™Ÿçš„æƒ…æ³ointä¸‹é‡åˆ°eof
         err = 3 ;
         return temp ; 
       } // if
-      else if ( comment == true ) { // ¹J¨ìeof«e­±¦³µù¸Ñ
+      else if ( comment == true ) { // é‡åˆ°eofå‰é¢æœ‰è¨»è§£
         return temp ; 
       } // else if 
-      else if ( setn != "\0" ) { // ¹J¨ìeof«e¦³¿W¨ì¦r¦ê
+      else if ( setn != "\0" ) { // é‡åˆ°eofå‰æœ‰ç¨åˆ°å­—ä¸²
         err = 0 ;
         temp.end = column - 1 ;
         temp.line = line ;
@@ -747,14 +747,14 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
         return temp ;
       } // else if
-      else { // ª½±µEOF
+      else { // ç›´æ¥EOF
         err = 4 ; 
         return temp ;
       } // else if 
     } // if
-    else if ( ( alpha == ' ' || alpha == '\n' ) && space == true  ) { // «eªÅ¥Õ©|¥¼Åª§¹
-      if ( alpha == '\n'  ) { // ¹J¨ì´«¦æ 	
-        if ( Fline == true  ) { // ´«·sªº¡A¦ı¬O¨º¦æ¥u¦³«e¤@­Ó¥Îªºtoken ex->3\n
+    else if ( ( alpha == ' ' || alpha == '\n' ) && space == true  ) { // å‰ç©ºç™½å°šæœªè®€å®Œ
+      if ( alpha == '\n'  ) { // é‡åˆ°æ›è¡Œ 	
+        if ( Fline == true  ) { // æ›æ–°çš„ï¼Œä½†æ˜¯é‚£è¡Œåªæœ‰å‰ä¸€å€‹ç”¨çš„token ex->3\n
           line = 1 ;
           column = 0 ;
           Fline = false ; 
@@ -767,8 +767,8 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
       } // if
       
     } // else if
-    else if ( err != 0 ) { // ¹J¨ì¿ù»~±N«á­±Åª§¹
-      if ( alpha == '\n' ) { // ¹J¨ì´«¦æ 
+    else if ( err != 0 ) { // é‡åˆ°éŒ¯èª¤å°‡å¾Œé¢è®€å®Œ
+      if ( alpha == '\n' ) { // é‡åˆ°æ›è¡Œ 
         line = 1 ;
         column = 0 ;
         err = 0 ;
@@ -776,9 +776,9 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
         space = true ;
       } // if  
     } // else if 
-    else if ( comment == true  ) { // ¹J¨ìµù¸Ñ­nÅª¨ì´«¦æ²Å¸¹ 
-      if ( alpha == '\n' ) { // ¹J¨ì´«¦æ
-        if ( Fline == true  ) { // ´«·sªº¡A¦ı¬O¨º¦æ¥u¦³«e¤@­Ó¥Îªºtoken ex->3\n 
+    else if ( comment == true  ) { // é‡åˆ°è¨»è§£è¦è®€åˆ°æ›è¡Œç¬¦è™Ÿ 
+      if ( alpha == '\n' ) { // é‡åˆ°æ›è¡Œ
+        if ( Fline == true  ) { // æ›æ–°çš„ï¼Œä½†æ˜¯é‚£è¡Œåªæœ‰å‰ä¸€å€‹ç”¨çš„token ex->3\n 
           line = 1 ;
           column = 0 ;
           Fline = false ;
@@ -796,9 +796,9 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
       if ( alpha != ';' )
         Fline = false ;
       
-      if ( Parameter( alpha, qte, comment, changeL, err  ) == true && space == true ) { // ²Ä¤@­Óª½±µ¹J¨ìseperator
+      if ( Parameter( alpha, qte, comment, changeL, err  ) == true && space == true ) { // ç¬¬ä¸€å€‹ç›´æ¥é‡åˆ°seperator
         space = false ;
-        if ( alpha == ')' || alpha == '\'' ) { // ³o¨âºØª½±µ¦^¶Ç 
+        if ( alpha == ')' || alpha == '\'' ) { // é€™å…©ç¨®ç›´æ¥å›å‚³ 
           setn = alpha ;
           temp.start = column ;
           temp.end = column ;
@@ -817,9 +817,9 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
           temp.start = column ;
         } // else if 
       } // if 
-      else { // ­nµ²§ô³o¦¸Åª¦r¦ê¤F
+      else { // è¦çµæŸé€™æ¬¡è®€å­—ä¸²äº†
         space = false ;
-        if ( Parameter( alpha, qte, comment, changeL, err ) == true ) { // ¹J¨ìseperator 
+        if ( Parameter( alpha, qte, comment, changeL, err ) == true ) { // é‡åˆ°seperator 
 
           if ( setn == "(" && ( alpha == ' ' || alpha == '\n' ) ) {
             if ( alpha == '\n' ) {
@@ -836,18 +836,18 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
             column = column + 1 ;
             return temp ;
           } // else if
-          else if ( setn == "(" && alpha != ')' ) { // ( + ¨ä¥Lsep 
+          else if ( setn == "(" && alpha != ')' ) { // ( + å…¶ä»–sep 
             temp.end = temp.start  ;
             temp.line = line ;
             temp.name = "(" ;
             temp.type = TypeCheck( setn, temp ) ;
 
-            // ¤£¬O³o¨âªÌ¦Ó¬O±µ¤U¨Ó·|¥Î¨ì 
+            // ä¸æ˜¯é€™å…©è€…è€Œæ˜¯æ¥ä¸‹ä¾†æœƒç”¨åˆ° 
             nextToken = alpha ;
             return temp ;
           } // else if 
-          else if ( alpha == '\"' && q == 1 && setn[setn.size() - 1] != '\\' ) { // string µ²§ô
-            // setn[setn.size() - 1] != '\\'-> ¨¾¤î \"ªº¥X²{ 
+          else if ( alpha == '\"' && q == 1 && setn[setn.size() - 1] != '\\' ) { // string çµæŸ
+            // setn[setn.size() - 1] != '\\'-> é˜²æ­¢ \"çš„å‡ºç¾ 
             setn = setn + alpha ; // "1 + " = "1"
             
             temp.end = column ;
@@ -859,7 +859,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
             return temp ;
           } // else if
           else if ( qte == true ) {
-            if ( alpha == '\n' ) { // ¤Ş¸¹¤¤¹J¨ì´«¦æ
+            if ( alpha == '\n' ) { // å¼•è™Ÿä¸­é‡åˆ°æ›è¡Œ
               err = 3 ;
               return temp ; 
             } // if
@@ -867,7 +867,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
               setn = setn + alpha ;
             } // else  
           } // else if
-          else { // §ä¨ì¨Ã¦^¶Ç 
+          else { // æ‰¾åˆ°ä¸¦å›å‚³ 
             nextToken = alpha ;
             temp.end = column - 1  ;
             temp.line = line ;
@@ -877,7 +877,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
             return temp ;
           } // else
         } // if
-        else if ( setn == "(" && alpha != ')' ) { // ( + «Dsep 
+        else if ( setn == "(" && alpha != ')' ) { // ( + ésep 
           temp.end = temp.start ;
           temp.line = line ;
           temp.name = "(" ;
@@ -886,9 +886,9 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
           nextToken = alpha ;
           return temp ;
         } // else if 
-        else if ( qte == true ) { // ¤Ş¸¹¤¤ 
+        else if ( qte == true ) { // å¼•è™Ÿä¸­ 
              
-          if ( alpha == '\n' ) { // ¤Ş¸¹¤¤¹J¨ì´«¦æ
+          if ( alpha == '\n' ) { // å¼•è™Ÿä¸­é‡åˆ°æ›è¡Œ
             err = 3 ;
             return temp ; 
           } // if
@@ -897,7 +897,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
           } // else    	
         } // else if
         else {
-          if ( setn == "\0" ) { // ²Ä¤@­Ó¦r¤¸ 
+          if ( setn == "\0" ) { // ç¬¬ä¸€å€‹å­—å…ƒ 
             setn = alpha ;
             temp.start = column ;
           } // if
@@ -913,14 +913,14 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
  
   eof = true ;
-  if ( qte == true ) { // ¦b¦³¤Ş¸¹ªº±¡ªpoint¤U¹J¨ìeof
+  if ( qte == true ) { // åœ¨æœ‰å¼•è™Ÿçš„æƒ…æ³ointä¸‹é‡åˆ°eof
     err = 3 ;
     return temp ; 
   } // if
-  else if ( comment == true ) { // ¹J¨ìeof«e­±¦³µù¸Ñ
+  else if ( comment == true ) { // é‡åˆ°eofå‰é¢æœ‰è¨»è§£
     return temp ; 
   } // else if 
-  else if ( setn != "\0" ) { // ¹J¨ìeof«e¦³¿W¨ì¦r¦ê
+  else if ( setn != "\0" ) { // é‡åˆ°eofå‰æœ‰ç¨åˆ°å­—ä¸²
     temp.end = column - 1 ;
     temp.line = line ;
     temp.name = setn ;
@@ -928,7 +928,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
     return temp ;
   } // else if
-  else { // ª½±µeof
+  else { // ç›´æ¥eof
     err = 4 ; 
   } // else
 
@@ -937,26 +937,26 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 */ 
 /* 
 bool Sexp( vector<Token> & a, int & err, bool & eof, int & line, int & column,  string & nextToken, bool & ChangeLine, bool & Newline ) {            
-  // list->¤@­Ósexp,  err->¿ù»~¥N½X, eof->eof¬O§_¥X²{, last->¤W¤@­Ótoken, line->¦æ¼Æ, column->¦r¤¸¼Æ 
-  // nextToken->¤U¤@­Óseperatorªº¶}ÀY 
-  // §PÂ_¬O§_¬OSExp¨Ã¥B½T»{¦³µL¿ù»~ªºµo¥Í
+  // list->ä¸€å€‹sexp,  err->éŒ¯èª¤ä»£ç¢¼, eof->eofæ˜¯å¦å‡ºç¾, last->ä¸Šä¸€å€‹token, line->è¡Œæ•¸, column->å­—å…ƒæ•¸ 
+  // nextToken->ä¸‹ä¸€å€‹seperatorçš„é–‹é ­ 
+  // åˆ¤æ–·æ˜¯å¦æ˜¯SExpä¸¦ä¸”ç¢ºèªæœ‰ç„¡éŒ¯èª¤çš„ç™¼ç”Ÿ
   Token token ;
   
   token = GetToken( a, line, column, err, eof, nextToken, ChangeLine,  Newline ) ;
   cout << "0!!!!!!!!!!!!!!!!!!!!!!" << token.name << endl;
   if ( eof == true && err == 4 ) {
-    // Åªtokn®É¹J¨ìeof
+    // è®€toknæ™‚é‡åˆ°eof
     cout << "1!!!!!!!!!!!!!!!!!!!!!!" << endl;
     return false ;
   } // if
   else if ( err == 0 && Atom( token ) == true  ) {
-    // ¥u¦³atom   	
+    // åªæœ‰atom   	
     cout << "2!!!!!!!!!!!!!!!!!!!!!!" << endl;
     a.push_back( token ) ;
     return true ;
   } // else if
   else if ( err == 0 && token.type == "LP" ) {
-    // ¶}ÀY¬OLP 
+    // é–‹é ­æ˜¯LP 
 	cout << "3!!!!!!!!!!!!!!!!!!!!!!" << endl;
     a.push_back( token ) ;
     if ( Sexp( a, err, eof, line, column, nextToken, ChangeLine, Newline ) == true ) {
@@ -1011,7 +1011,7 @@ bool Sexp( vector<Token> & a, int & err, bool & eof, int & line, int & column,  
     } // else
   } // else if
   else if ( err == 0 && token.type == "QUOTE" ) {
-    // ¶}ÀY¬O QUOTE 
+    // é–‹é ­æ˜¯ QUOTE 
     cout << "4!!!!!!!!!!!!!!!!!!!!!!" << endl;
     a.push_back( token ) ;
     if ( Sexp( a, err, eof, line, column, nextToken, ChangeLine, Newline ) == true ) {
@@ -1041,11 +1041,11 @@ bool Sexp( vector<Token> & a, int & err, bool & eof, int & line, int & column,  
 
 void BuildTree( vector<Token> a, NodePtr & head, Node * parent,
                 int & count, bool & dot, vector<LP> & LPB ) {
-  // ±N®³¨ìªºtoken¦ê®³¨Ó«Ø¾ğ 
+  // å°‡æ‹¿åˆ°çš„tokenä¸²æ‹¿ä¾†å»ºæ¨¹ 
   // BuildTree( a, head, parent, count, dot ) ;
-  NodePtr now = NULL ; // ±µ¤U¨Ó­n´¡¤Jªº¦aÂI
+  NodePtr now = NULL ; // æ¥ä¸‹ä¾†è¦æ’å…¥çš„åœ°é»
 
-  if ( head != NULL ) { // ¥Î¨Ó§ä©ñ¸m¦aÂI
+  if ( head != NULL ) { // ç”¨ä¾†æ‰¾æ”¾ç½®åœ°é»
 
     while ( parent != head && parent->left != NULL && parent->right != NULL ) {
       parent = parent->parent ; 
@@ -1066,7 +1066,7 @@ void BuildTree( vector<Token> a, NodePtr & head, Node * parent,
   if ( count == a.size()  ) {
     ;
   } // if
-  else if ( head == NULL ) { // ¤@¶}ÀY
+  else if ( head == NULL ) { // ä¸€é–‹é ­
     head = new Node ;
     head->parent = NULL ;
     head->left = NULL ;
@@ -1156,8 +1156,8 @@ void BuildTree( vector<Token> a, NodePtr & head, Node * parent,
   } // else if
   else if ( a[count].name == ")" ) {
 
-    bool next = false ; // ¬O§_°õ¦æ¤U­Ó°Ê§@   
-    if ( LPB[LPB.size() - 1].quote == true ) { // ³o­Ó°Ï¬q¶}ÀY¦³¬A¸¹ 
+    bool next = false ; // æ˜¯å¦åŸ·è¡Œä¸‹å€‹å‹•ä½œ   
+    if ( LPB[LPB.size() - 1].quote == true ) { // é€™å€‹å€æ®µé–‹é ­æœ‰æ‹¬è™Ÿ 
       if ( LPB[LPB.size() - 1].dot != true  ) {
         next = true ;
       } // if
@@ -1263,7 +1263,7 @@ void BuildTree( vector<Token> a, NodePtr & head, Node * parent,
       count = count + 1 ;
       BuildTree( a, head, parent, count, dot, LPB ) ;
     } // if
-    else { // ³æ¯Â©ñ­È
+    else { // å–®ç´”æ”¾å€¼
       if ( now == parent->left || dot == true ) {
         now = new Node ;
         if ( dot == false )
@@ -1304,10 +1304,10 @@ void BuildTree( vector<Token> a, NodePtr & head, Node * parent,
 /* 
 void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int & count, bool & dot, vector<LP> & LPinfo ) {
   NodePtr pos = NULL ;
-  if ( head != NULL ) { // ¥Î¨Ó§ä©ñ¸m¦workspaceÂI
+  if ( head != NULL ) { // ç”¨ä¾†æ‰¾æ”¾ç½®å®‰orkspaceé»
 
     while ( ParenNode->left != NULL && ParenNode->right != NULL && ParenNode != head ) {
-      //·í²{¦b³o­Ó¸`ÂI¦³ªF¦è®É(¥Nªí³o­Ó¸`ÂI¬O¦³¦sªF¦èªº¡A¬Û·í©ó1­Ó¬A¸¹µ²§ô®É©¹¦^¨«Ä~Äò«Ø¾ğ)¡A©¹¦^§ä¸`ÂI
+      //ç•¶ç¾åœ¨é€™å€‹ç¯€é»æœ‰æ±è¥¿æ™‚(ä»£è¡¨é€™å€‹ç¯€é»æ˜¯æœ‰å­˜æ±è¥¿çš„ï¼Œç›¸ç•¶æ–¼1å€‹æ‹¬è™ŸçµæŸæ™‚å¾€å›èµ°ç¹¼çºŒå»ºæ¨¹)ï¼Œå¾€å›æ‰¾ç¯€é»
       ParenNode = ParenNode->parent ; 
     } // while
 
@@ -1319,7 +1319,7 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
   } // if
  
   if ( count == workspace.size()  ) ;
-  else if ( head == NULL ) { // ¶}ÀY
+  else if ( head == NULL ) { // é–‹é ­
     head = new Node ;
     head->parent = NULL ;
     head->left = NULL ;
@@ -1355,8 +1355,8 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
     else temp.quote = false ;
         
     LPinfo.push_back( temp ) ;
-    pos = new Node ;//¦b¨º­Ó¦ì¸m·s¼W¸`ÂI 
-    //§âparentªº¤l¸`ÂI«ü¦Vpos
+    pos = new Node ;//åœ¨é‚£å€‹ä½ç½®æ–°å¢ç¯€é» 
+    //æŠŠparentçš„å­ç¯€é»æŒ‡å‘pos
     //cout << "+++++++++++++++++++" << endl;
     if ( pos == ParenNode->left ) cout << "1++++++++++++++++++" << endl, ParenNode->left = pos ;
     else if( pos == ParenNode->right ) cout << "2+++++++++++++++" << endl ;
@@ -1367,11 +1367,11 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
     pos->right = NULL ;
     pos->name = "\0" ;
     
-    if ( pos == ParenNode->left || dot ) { //©¹¥ªÃä²¾ 
+    if ( pos == ParenNode->left || dot ) { //å¾€å·¦é‚Šç§» 
       dot = false ;
       ParenNode = pos ;
     } // if
-    else if ( pos == ParenNode->right ) { //¦pªG²{¦bªº¦ì¸m¬O¦b¥kÃä¡A´N©¹¥kÃä²¾¤§«á¡A¦A©¹¥ª·s¼W¤@­Ó¸`ÂI(¦]¬°¸ê®Æ³£©ñ¥ª¸`ÂI) 
+    else if ( pos == ParenNode->right ) { //å¦‚æœç¾åœ¨çš„ä½ç½®æ˜¯åœ¨å³é‚Šï¼Œå°±å¾€å³é‚Šç§»ä¹‹å¾Œï¼Œå†å¾€å·¦æ–°å¢ä¸€å€‹ç¯€é»(å› ç‚ºè³‡æ–™éƒ½æ”¾å·¦ç¯€é») 
       ParenNode = pos ;
       ParenNode->left = new Node ;
     
@@ -1386,7 +1386,7 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
     count = count + 1 ;
     BuildTree( workspace, head, ParenNode, count, dot, LPinfo ) ;
   } // else if 
-  else if ( workspace[count].name != ")" && workspace[count].type != "QUOTE" && dot ) { //¬Odotªº¸Ü©ñ¥kÃä 
+  else if ( workspace[count].name != ")" && workspace[count].type != "QUOTE" && dot ) { //æ˜¯dotçš„è©±æ”¾å³é‚Š 
     pos = new Node ;
     ParenNode->right = pos ;
     pos->parent = ParenNode ;
@@ -1400,7 +1400,7 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
   } // else if
   else if ( workspace[count].name == ")" ) {
 
-    bool KeepGo = false ; // ¬O§_°õ¦æ¤U­Ó°Ê§@ 
+    bool KeepGo = false ; // æ˜¯å¦åŸ·è¡Œä¸‹å€‹å‹•ä½œ 
     if ( LPinfo[LPinfo.size() - 1].quote  ) {
       if ( !LPinfo[LPinfo.size() - 1].dot ) KeepGo = true ;
       LPinfo.erase( LPinfo.end() - 1 ) ;
@@ -1440,8 +1440,8 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
         ParenNode = pos ;
         pos = ParenNode->left ;      
       } // if
-      else if ( count > 0 && !dot && workspace[count - 1].type != "QUOTE" ) { //²{¦b³o­Ó¬OQUOTE 
-      	//¥ı·s¼W¸`ÂI¡A«Ø¥ß¾ğ(©¹¤U¨«¤@¼h 
+      else if ( count > 0 && !dot && workspace[count - 1].type != "QUOTE" ) { //ç¾åœ¨é€™å€‹æ˜¯QUOTE 
+      	//å…ˆæ–°å¢ç¯€é»ï¼Œå»ºç«‹æ¨¹(å¾€ä¸‹èµ°ä¸€å±¤ 
         if ( pos == ParenNode->left ) {
           pos = new Node ;
           ParenNode->left = pos ;
@@ -1498,7 +1498,7 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
       count = count + 1 ;
       BuildTree( workspace, head, ParenNode, count, dot, LPinfo ) ;
     } // if
-    else { //©ñ¸ê®Æ 
+    else { //æ”¾è³‡æ–™ 
       if ( pos == ParenNode->left || dot ) {
         pos = new Node ;
         if ( dot ) ParenNode->right = pos ;  
@@ -1535,7 +1535,7 @@ void BuildTree( vector<Token> workspace, NodePtr & head, Node * ParenNode, int &
 } // BuildTree()
 */
 void GetContent( NodePtr head, vector<NodePtr> & FuncNodes, int & error ){
-  //¦¬¶°¸Ófunction¸Ì­±ªº¸`ÂI 
+  //æ”¶é›†è©²functionè£¡é¢çš„ç¯€é» 
   Node * temp = NULL ;
   for ( temp = head->right ; temp->right != NULL && error == 0 ; temp = temp->right ) {
   	
@@ -1579,21 +1579,21 @@ NodePtr Cons( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int & e
     temp->parent = NULL ;
     
     //cout << "CONS--------------------------1" << endl ;
-    Node * Left = ProcessFunc( FuncNodes[0], FuncName, error, local_table, FuncType ) ; //·|retrun¤@­Ó¸`ÂI 
+    Node * Left = ProcessFunc( FuncNodes[0], FuncName, error, local_table, FuncType ) ; //æœƒretrunä¸€å€‹ç¯€é» 
     if ( error == 0 ){
-      //¦pointªG¥ª¸`ÂI¤u§@¦¨¥\¡A´Ncopy¤U¨Ó 
+      //å¦‚ointæœå·¦ç¯€é»å·¥ä½œæˆåŠŸï¼Œå°±copyä¸‹ä¾† 
       temp->left = CopyNode( Left ) ; 
       temp->left->parent = temp ;
 	} // if
-	else  return Left ; //¦pointªG³o­Ó¸`ÂIªº¤u§@¤£¥¿±`´Nreturn±¼
+	else  return Left ; //å¦‚ointæœé€™å€‹ç¯€é»çš„å·¥ä½œä¸æ­£å¸¸å°±returnæ‰
 	//cout << "CONS--------------------------2" << endl ;
     Node * Right = ProcessFunc( FuncNodes[1], FuncName, error, local_table, FuncType ) ;
     if ( error == 0 ) {
-      //¦pointªG¥k¸`ÂI¤u§@¦¨¥\¡A´Ncopy¤U¨Ó  
+      //å¦‚ointæœå³ç¯€é»å·¥ä½œæˆåŠŸï¼Œå°±copyä¸‹ä¾†  
       temp->right = CopyNode( Right )  ;   
       temp->right->parent = temp ;	
 	} // if
-	else return Right ; //¦pointªG³o­Ó¸`ÂIªº¤u§@¤£¥¿±`´Nreturn±¼ 
+	else return Right ; //å¦‚ointæœé€™å€‹ç¯€é»çš„å·¥ä½œä¸æ­£å¸¸å°±returnæ‰ 
 	//cout << "CONS--------------------------3" << endl ;
     return temp ;
   } // if
@@ -1631,8 +1631,8 @@ NodePtr List( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int & e
       tail->right = NULL ;
 	} //for
 	
-	if( error == 0 ) tail->name = "nil" ; //¥Nªí°µ§¹¤F
-	else return tail->parent->left ; //¦³¿ùªº¸Ü¦^¶Ç¤W¤@­Ó¸`ÂI
+	if( error == 0 ) tail->name = "nil" ; //ä»£è¡¨åšå®Œäº†
+	else return tail->parent->left ; //æœ‰éŒ¯çš„è©±å›å‚³ä¸Šä¸€å€‹ç¯€é»
 	   
     return temp ;
   } // if
@@ -2216,7 +2216,7 @@ NodePtr AND( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
 	  else if( node->type == "NIL" ) return node  ; 
 	} // for
 	
-	return node ; //¦^¶Ç³Ì«á¤@­Ó 
+	return node ; //å›å‚³æœ€å¾Œä¸€å€‹ 
   } // else
 } // AND()
 
@@ -2234,7 +2234,7 @@ NodePtr OR( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & erro
 	  else if( node->type != "NIL" ) return node  ; 
 	} // for
 	
-	return node ; //¦^¶Ç³Ì«á¤@­Ó 
+	return node ; //å›å‚³æœ€å¾Œä¸€å€‹ 
   } // else
 } // OR()
 /*Mine
@@ -2288,8 +2288,8 @@ NodePtr Bigger( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
 NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, vector<Table> local_chart ) {
                 
   string func_num = "\0" ;
-  float now = 0.0 ; // ²{¦b¤â¤Wªº¼Æ¦r 
-  bool result = false ; // ¬O§_²Å¦X­n¨D 
+  float now = 0.0 ; // ç¾åœ¨æ‰‹ä¸Šçš„æ•¸å­— 
+  bool result = false ; // æ˜¯å¦ç¬¦åˆè¦æ±‚ 
   //cout << "=============================" << N_list.size() << endl;
   Node * tmp = new Node ;
   tmp->parent = NULL ;
@@ -2301,7 +2301,7 @@ NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
   } // if
   else {
     Node * arg = NULL ;
-    for ( int i = 0; i <= N_list.size() - 1 && result == false ; i++ ) { // ÀË¬dtype
+    for ( int i = 0; i <= N_list.size() - 1 && result == false ; i++ ) { // æª¢æŸ¥type
       arg = ProcessFunc( N_list[i], Fname, err, local_chart, func_num ) ;
       if ( err != 0 ) {
         return arg ;
@@ -2324,11 +2324,11 @@ NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
       } // if
       else {
         if ( arg->left == NULL && arg->right == NULL && ( arg->type == "INT" || arg->type == "FLOAT" ) ) {
-          // ­nªº¬O¾ğ¸­
+          // è¦çš„æ˜¯æ¨¹è‘‰
           int n = arg->name.length() + 1 ;
           char char_array[n] ;
           strcpy( char_array, arg->name.c_str() ) ;
-          if ( i == 0 ) { // ²Ä¤@µ§ 
+          if ( i == 0 ) { // ç¬¬ä¸€ç­† 
             now = atof( char_array ) ; 
           } // if
           else {
@@ -2343,7 +2343,7 @@ NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
             } // else
           } // else
         } // if
-        else { // ¨Ó¤F¾ğ 
+        else { // ä¾†äº†æ¨¹ 
           err = 3 ;
           Fname = ">" ;
           return arg ;        
@@ -2828,14 +2828,14 @@ NodePtr If( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & erro
 NodePtr Cond( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & error, vector<Table> local_table ){
   string FuncType = "\0" ;
   if( FuncNodes.size() > 0 ){
-  	for( int i = 0 ; i < FuncNodes.size() ; i++ ){ //ÀË¬d¨C¤@­Ónode¬O¤£¬O¾ğ¡A¦Ó¤£¬O¸­ 
+  	for( int i = 0 ; i < FuncNodes.size() ; i++ ){ //æª¢æŸ¥æ¯ä¸€å€‹nodeæ˜¯ä¸æ˜¯æ¨¹ï¼Œè€Œä¸æ˜¯è‘‰ 
 	  												//ex: ( cond #t 3 )
   	  if( FuncNodes[i]->left == NULL && FuncNodes[i]->right == NULL && FuncNodes[i]->name != "\0" ){
   	  	error = 2 ;
   	  	return head ;
 	  } // if
   	  else{
-  	  	//¦pointªG¬O¾ğ¤]´N¬Olist´N¥hÀË¬d¸Ì­±¦³¨S¦³ªF¦è 
+  	  	//å¦‚ointæœæ˜¯æ¨¹ä¹Ÿå°±æ˜¯listå°±å»æª¢æŸ¥è£¡é¢æœ‰æ²’æœ‰æ±è¥¿ 
   	  	vector<NodePtr> part ;
   	  	GetContent( FuncNodes[i], part, error ) ;
   	  	if( part.size() == 0 ) {
@@ -2845,15 +2845,15 @@ NodePtr Cond( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & er
 	  } // else
 	} // for
 	
-	//¥¿¦¡¶}©l°µ 
+	//æ­£å¼é–‹å§‹åš 
 	Node * ans = NULL ;
 	for( int i = 0 ; i < FuncNodes.size() && ans == NULL ; i++ ){
-	  //³o¸Ì·|±N±ø¥ó§PÂ_¦¡³B¸Ì
+	  //é€™è£¡æœƒå°‡æ¢ä»¶åˆ¤æ–·å¼è™•è£¡
 	  Node * cond = ProcessFunc( FuncNodes[i]->left, FuncName, error, local_table, FuncType ) ;
 	  //cout << i << " " << cond->name << endl; 
 	  if( error == 0 ){ 
 	  	if( cond->type != "NIL" || ( i == FuncNodes.size()-1 && FuncNodes[i]->left->name == "else" ) ){
-	  		//¦pªG§PÂ_¦¡¦¨¥ß¡A³B¸Ì§PÂ_¦¡¸Ì­±ªº¤º®e 
+	  		//å¦‚æœåˆ¤æ–·å¼æˆç«‹ï¼Œè™•è£¡åˆ¤æ–·å¼è£¡é¢çš„å…§å®¹ 
 	  	  //cout << "**************" << endl;
 	  	  vector<NodePtr> part ;
 	  	  GetContent( FuncNodes[i], part, error ) ;
@@ -2923,7 +2923,7 @@ NodePtr Cond( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & er
   } // else
 } // Cond()
 
-NodePtr FuncTable( string str, string & FuncType ) { // ¤w¦s¦bªºfunc
+NodePtr FuncTable( string str, string & FuncType ) { // å·²å­˜åœ¨çš„func
   Node * ans = new Node ;
   ans->parent = NULL ;
   ans->left = NULL ;
@@ -3181,15 +3181,15 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
   	  return head ;
 	} // else
 	//cout << "-------------------" << FuncNodes[0]->left->name << endl;
-  	if( FuncNodes[0]->left == NULL && FuncNodes[0]->right == NULL ){ //­n©w¸qªº¬O¤@­Ósymbol
+  	if( FuncNodes[0]->left == NULL && FuncNodes[0]->right == NULL ){ //è¦å®šç¾©çš„æ˜¯ä¸€å€‹symbol
       //cout << "DEFIN-----------------" << FuncNodes.size() << endl ;
-	  if( FuncNodes.size() == 2 ){ //ÀË¬d®æ¦¡ 
+	  if( FuncNodes.size() == 2 ){ //æª¢æŸ¥æ ¼å¼ 
 	    Node * node = FuncTable( FuncNodes[0]->name, FuncType ) ;
 	    //cout << "*****************************" << FuncType << " " << FuncNodes[0]->name << " " << FuncNodes[0]->type << endl; 
-	    if( FuncType == "OTHERS" ){ //¬O·sªº­n©w¸qªº 
+	    if( FuncType == "OTHERS" ){ //æ˜¯æ–°çš„è¦å®šç¾©çš„ 
 	      int pos = 0 ;
 	      //cout << "1********************************************" << endl;
-	      if( FuncNodes[0]->type == "SYMBOL" && IsInTable( table, FuncNodes[0]->name, pos, FuncType ) ){ //¦³¦btable¸Ì­±
+	      if( FuncNodes[0]->type == "SYMBOL" && IsInTable( table, FuncNodes[0]->name, pos, FuncType ) ){ //æœ‰åœ¨tableè£¡é¢
 		    Node * node1 = ProcessFunc( FuncNodes[1], FuncName, error, local_table, FuncType ) ;
             //cout << "......................" << node1->name << endl;
 		   if( error == 0 ){
@@ -3223,7 +3223,7 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
                     
                 } // else  
               } // if  
-              else { // lambda¦³©ñÅÜ¼Æ 
+              else { // lambdaæœ‰æ”¾è®Šæ•¸ 
                 position = 0 ;
                 IsInTable( table, FuncNodes[1]->name, position, FuncType ) ;
 		        table[pos].parameter1.clear() ;
@@ -3298,7 +3298,7 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
 		 } // if
 		 else {
 		   error = 2 ;
-		   return head ; //­n©w¸qªº¬O­ì¥»´N¦³ªºfunc 
+		   return head ; //è¦å®šç¾©çš„æ˜¯åŸæœ¬å°±æœ‰çš„func 
 	     } // else
 	   } // if
 	   else {
@@ -3306,7 +3306,7 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
 		return head ; 
 	   } // else
 	} // if 
-	else { //­n©w¸qªº¬O¾ğ 
+	else { //è¦å®šç¾©çš„æ˜¯æ¨¹ 
 	  //cout << "***************" << endl;
       vector<NodePtr> pNode ;
       Table temp ;
@@ -3325,15 +3325,15 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
         return head ;
 	  } // else
        */
-      GetContent( FuncNodes[0], pNode, error ) ; // define ( x 5 6 ) ...¤¤ªº x 5 6
+      GetContent( FuncNodes[0], pNode, error ) ; // define ( x 5 6 ) ...ä¸­çš„ x 5 6
       
       if ( error != 0 ) return FuncNodes[0]->left ;
-      else if ( pNode[0]->left != NULL ) { //¦pªG¬O¸­¤l 
+      else if ( pNode[0]->left != NULL ) { //å¦‚æœæ˜¯è‘‰å­ 
 	    error = 2 ;
 	    return FuncNodes[0]->left ; 
       } // else if
       
-      for ( int i = 1 ; i < pNode.size() ; i++ ) { // ½T»{¤£¬O°ò¥»ªº¨ç¼Æ¥B©Ò¦³ÅÜ¼Æ³£¬Osybbol
+      for ( int i = 1 ; i < pNode.size() ; i++ ) { // ç¢ºèªä¸æ˜¯åŸºæœ¬çš„å‡½æ•¸ä¸”æ‰€æœ‰è®Šæ•¸éƒ½æ˜¯sybbol
         if ( pNode[i]->left == NULL && pNode[i]->right == NULL && pNode[i]->type == "SYMBOL" ) {
           FuncTable( pNode[i]->name, FuncType ) ;
           //cout << i << " " << pNode[i]->name << " " << FuncType << endl;
@@ -3351,15 +3351,15 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
       } // for
 
       int pos = 0 ;
-      if( IsInTable( table, pNode[0]->name, pos, FuncType ) ) { // ( x A B ¤¤ªº x 
-        // ¤w¸g¦btable¸Ì­±¤F¡Aª½±µ§ïtable¸Ì­±ªºªF¦è 
+      if( IsInTable( table, pNode[0]->name, pos, FuncType ) ) { // ( x A B ä¸­çš„ x 
+        // å·²ç¶“åœ¨tableè£¡é¢äº†ï¼Œç›´æ¥æ”¹tableè£¡é¢çš„æ±è¥¿ 
         //cout << "-------------------------" << endl ;
         node2->name = "#<procedure " + pNode[0]->name + ">" ;
         table[pos].parameter2.clear() ;
         table[pos].behavior.clear() ;
 		node2->type = "DEFINEDFUNC" ;
         table[pos].parameter1 = temp.parameter1 ; 
-        for ( int i = 1 ; i < FuncNodes.size() ; i++ ) { //±N­n°µªº¨Æ±¡³£©ñ¶i¥h 
+        for ( int i = 1 ; i < FuncNodes.size() ; i++ ) { //å°‡è¦åšçš„äº‹æƒ…éƒ½æ”¾é€²å» 
           table[pos].behavior.push_back(FuncNodes[i] ) ;
 		} // for 
 		
@@ -3371,7 +3371,7 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
         return head ;
       } // if
       else { 
-        //·Ç³Æ·s¼W¤@­Ótable1¶itable 
+        //æº–å‚™æ–°å¢ä¸€å€‹table1é€²table 
         Table temptable ;
         node2->name = "#<procedure " + pNode[0]->name + ">" ;
         node2->type = "DEFINEDFUNC" ;
@@ -3380,7 +3380,7 @@ NodePtr Define( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
         temptable.point = node2 ;
         temptable.type = "DEFINEDFUNC" ;
         
-        for ( int i = 1 ; i < FuncNodes.size() ; i++ ) { //±N­n°µªº¨Æ±¡³£©ñ¶i¥h 
+        for ( int i = 1 ; i < FuncNodes.size() ; i++ ) { //å°‡è¦åšçš„äº‹æƒ…éƒ½æ”¾é€²å» 
           temptable.behavior.push_back( FuncNodes[i] ) ;
 		} // for
           
@@ -3411,15 +3411,15 @@ NodePtr Define( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
     err = 11 ;
     return head ;
   } // if
-  else { // arg¼Æ¦r¥¿½T 
-    if ( N_list[0]->left == NULL && N_list[0]->right == NULL ) { // ·Q©w¸qªº¬Osymbol 
+  else { // argæ•¸å­—æ­£ç¢º 
+    if ( N_list[0]->left == NULL && N_list[0]->right == NULL ) { // æƒ³å®šç¾©çš„æ˜¯symbol 
       if ( N_list.size() != 2 ) {
         err = 2 ;
         return head ;
       } // else if
 
       FuncTable( N_list[0]->name, func_num ) ;
-      if ( func_num != "OTHERS" ) { // ·Q©w¸qªº¬O­ì©lfunc
+      if ( func_num != "OTHERS" ) { // æƒ³å®šç¾©çš„æ˜¯åŸå§‹func
         err = 2 ;
         return head ;         
       }  // if
@@ -3427,7 +3427,7 @@ NodePtr Define( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
       int position = 0 ; 
       if  ( N_list[0]->type == "SYMBOL" && 
             IsInTable( table, N_list[0]->name, position, func_num ) == true ) { 
-        // ¤w¸g¦bªí¸Ì­±¤F   
+        // å·²ç¶“åœ¨è¡¨è£¡é¢äº†   
         Node * tmp = ProcessFunc( N_list[1], Fname,  err, local_chart, func_num ) ;
         if ( err != 0 ) {
           return N_list[1] ;
@@ -3531,7 +3531,7 @@ NodePtr Define( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
         } // else
       } // else  
     } // if
-    else { // ÅÜ¼Æ¦WºÙ¤£³æ³æ¥u¬O¦WºÙ¦Ó¬O¾ğ
+    else { // è®Šæ•¸åç¨±ä¸å–®å–®åªæ˜¯åç¨±è€Œæ˜¯æ¨¹
       vector<NodePtr> para ;
       Table tmp ;
       Node * arg = new Node ;
@@ -3540,24 +3540,24 @@ NodePtr Define( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
       arg->parent = NULL ;
 
       para.push_back( N_list[0]->left ) ; 
-      GetContent( N_list[0], para, err ) ; // ( define ( a 4 3 ) ...¤¤ªº a, 4, 3 
+      GetContent( N_list[0], para, err ) ; // ( define ( a 4 3 ) ...ä¸­çš„ a, 4, 3 
       if ( err != 0 ) {
         return N_list[0]->left ;
       } // if
-      else if ( para[0]->left != NULL ) { //  a ­n¬O¸­¤l 
+      else if ( para[0]->left != NULL ) { //  a è¦æ˜¯è‘‰å­ 
         err = 2 ;
         return N_list[0]->left ;
       } // else if
 
-      for ( int i = 1 ; i <= para.size() - 1 ; i++ ) { // ½T»{©Ò¦³ÅÜ¼Æ³£¬Osybbol¥B¤£¬O°ò¥»¨ç¥Ü©w¸q 
+      for ( int i = 1 ; i <= para.size() - 1 ; i++ ) { // ç¢ºèªæ‰€æœ‰è®Šæ•¸éƒ½æ˜¯sybbolä¸”ä¸æ˜¯åŸºæœ¬å‡½ç¤ºå®šç¾© 
         if ( para[i]->left == NULL && para[i]->right == NULL && para[i]->type == "SYMBOL" ) {
           FuncTable( para[i]->name, func_num ) ;
-          if ( func_num != "OTHERS" ) { // ·Q©w¸qªº¬O­ì©lfunc
+          if ( func_num != "OTHERS" ) { // æƒ³å®šç¾©çš„æ˜¯åŸå§‹func
             err = 2 ;
             return head ;         
           }  // if 
           else 
-            tmp.parameter1.push_back( para[i]->name ) ; // ( a B C )ªº¶¶§Ç¸ò¦WºÙ     
+            tmp.parameter1.push_back( para[i]->name ) ; // ( a B C )çš„é †åºè·Ÿåç¨±     
         } // if
         else {
           err = 2 ;
@@ -3567,8 +3567,8 @@ NodePtr Define( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
 
       int position = 0 ;
 
-      if  ( IsInTable( table, para[0]->name, position, func_num ) == true ) { // ( a B X ¤¤ªº a 
-        // ¤w¸g¦bªí¸Ì­±¤F 
+      if  ( IsInTable( table, para[0]->name, position, func_num ) == true ) { // ( a B X ä¸­çš„ a 
+        // å·²ç¶“åœ¨è¡¨è£¡é¢äº† 
         arg->name = "#<procedure " + para[0]->name + ">" ;
         arg->type = "OTHERS" ;
         table[position].parameter1 = tmp.parameter1 ;
@@ -3647,7 +3647,7 @@ NodePtr Let( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
     //      (cons x (cdr y))      ; the value of this one is the value of LET
     //)
     
-  vector<Table> temp_local_table = local_table  ; // ©w¸qlocal variable
+  vector<Table> temp_local_table = local_table  ; // å®šç¾©local variable
 
   if ( FuncNodes.size() >= 2 ) {
     if ( FuncNodes[0]->left == NULL && FuncNodes[0]->right == NULL && FuncNodes[0]->type == "NIL" ) ;
@@ -3659,24 +3659,24 @@ NodePtr Let( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
       } // if
       else local_node.push_back( FuncNodes[0]->left ) ;
       
-      //¨ú°Ï°ìÅÜ¼Æ 
+      //å–å€åŸŸè®Šæ•¸ 
       GetContent( FuncNodes[0], local_node, error ) ;
       //cout << "---------------" << error << " " << local_node.size() << endl;
       if( error == 0 ){
-        for ( int i = 0 ; i < local_node.size() ; i++ ) { // ³B²zÅÜ¼Æ 
+        for ( int i = 0 ; i < local_node.size() ; i++ ) { // è™•ç†è®Šæ•¸ 
           //cout << "........................." << i << endl;
           if( local_node[i]->name == "\0" ){
           	
           	vector<NodePtr> node ; 
           	int pos = 0 ;
             string local_FuncType = "\0" ;
-            Node * defined = local_node[i]->left ; //­ndefineªº°Ï°ìÅÜ¼Æ
+            Node * defined = local_node[i]->left ; //è¦defineçš„å€åŸŸè®Šæ•¸
             //cout << "..........................." << endl;
             if( defined->left == NULL && defined->right == NULL ){
               FuncTable( local_node[i]->name, local_FuncType )  ;
               //cout << "-----------------" << local_FuncType << endl;
-              if( local_FuncType == "OTHERS" ){ //«Dprimitive function
-                GetContent( local_node[i], node, error ) ; // ( (x 3) -> x¡A3 
+              if( local_FuncType == "OTHERS" ){ //éprimitive function
+                GetContent( local_node[i], node, error ) ; // ( (x 3) -> xï¼Œ3 
                 //cout << "---------------------" << local_node.size() << endl;
                 if ( error != 0 || node.size() != 1 ) {
                   //cout << "0****************************" << endl;
@@ -3684,8 +3684,8 @@ NodePtr Let( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
                   return head ;
                 } // if
                 else {
-                  if ( defined->type == "SYMBOL" && IsInTable( local_table, defined->name, pos, local_FuncType ) ) { // ¤w¸g©w¸q¹L
-                    //ª½±µ§ï¦btable¤¤ªº¸ê°T 
+                  if ( defined->type == "SYMBOL" && IsInTable( local_table, defined->name, pos, local_FuncType ) ) { // å·²ç¶“å®šç¾©é
+                    //ç›´æ¥æ”¹åœ¨tableä¸­çš„è³‡è¨Š 
 					Node * tmp = ProcessFunc( node[0], FuncName, error, temp_local_table, local_FuncType ) ;
                     if( error == 0 ){
                       local_table[pos].point = tmp ; 
@@ -3694,7 +3694,7 @@ NodePtr Let( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
 					} // if
                     else return node[0] ;       
                   } // if
-                  else { // ¥¼³Q©w¸q¹L¡A¥á¶ilocal_table¤¤ 
+                  else { // æœªè¢«å®šç¾©éï¼Œä¸Ÿé€²local_tableä¸­ 
                     Table tmp ;
                     Node * test = ProcessFunc( node[0], FuncName, error, temp_local_table, local_FuncType ) ;
                     if( error == 0 ){
@@ -3760,8 +3760,8 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
   string FuncType = "\0" ;
   int position = 0 ;
   //cout << LocalFunc->name << "...................." << LocalFunc->function.size() << FuncNodes.size() << endl;
-  //ÀË¬d¶Ç¶i¨ÓªºÅÜ¼Æ¼Æ¶q¦³¨S¦³¤@¼Ë
-  if( LocalFunc->function.size() == 0 ){ //¨S¦³°Ñ¼Æ
+  //æª¢æŸ¥å‚³é€²ä¾†çš„è®Šæ•¸æ•¸é‡æœ‰æ²’æœ‰ä¸€æ¨£
+  if( LocalFunc->function.size() == 0 ){ //æ²’æœ‰åƒæ•¸
     //cout << "0**********************" << temptable.name << " " << temptable.parameter1.size() << " " << FuncNodes.size() << endl;
   	if ( temptable.parameter1.size() == FuncNodes.size() ) ;
   	else {
@@ -3781,10 +3781,10 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
   } // else
   
   //cout << "HALF------------------" << LocalFunc->name << " " << LocalFunc->function.size() << " " << error << endl;
-  if ( LocalFunc->function.size() == 0 ) { //¨S¦³°Ñ¼Æ 
+  if ( LocalFunc->function.size() == 0 ) { //æ²’æœ‰åƒæ•¸ 
     //cout << "2**********************" << temptable.parameter1.size() << endl;
     if ( temptable.parameter1.size() == 0 ) {  // ( define a ( lambda) )
-      // §â«á­±lamda©Ò­n°µªºªF¦è®³¥X¨Ó 
+      // æŠŠå¾Œé¢lamdaæ‰€è¦åšçš„æ±è¥¿æ‹¿å‡ºä¾† 
       Node * node = ProcessFunc( temptable.behavior[0], FuncName, error, local_table, FuncType ) ; 
       if ( error == 0 ) ;
       else return node ;
@@ -3793,16 +3793,16 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
     } // if
     else {
       vector<Table> Initial_table = local_table ;
-      vector<Table> parameter ; // °Ï°ìÅÜ¼Æ 
+      vector<Table> parameter ; // å€åŸŸè®Šæ•¸ 
       Node * ans = NULL ;
-      for ( int i = 0 ; i < temptable.parameter1.size() ; i++ ) { // ¥»¦a©w¸q¸Ñ¨M 
+      for ( int i = 0 ; i < temptable.parameter1.size() ; i++ ) { // æœ¬åœ°å®šç¾©è§£æ±º 
         Table temp ;
-        if ( !IsInTable( parameter, temptable.parameter1[i], position, FuncType ) ) { //¨S¦³¦btable¸Ì´N©ñ¤Jtable 
+        if ( !IsInTable( parameter, temptable.parameter1[i], position, FuncType ) ) { //æ²’æœ‰åœ¨tableè£¡å°±æ”¾å…¥table 
           //cout << "........................." << endl;
           Node * node = ProcessFunc( FuncNodes[i], FuncName, error, Initial_table, FuncType ) ;
           if ( error == 0  ){
           	//cout << "@@@@@@@@@@@@@@@@@@@" << node->type << endl; 
-          	if ( node->type == "DEFINEDFUNC" ) { //¦pªG¬O³Q©w¸q¹Lªºfunction¡A´N³]©w¸ê°T·Ç³Æ¥á¶itable 
+          	if ( node->type == "DEFINEDFUNC" ) { //å¦‚æœæ˜¯è¢«å®šç¾©éçš„functionï¼Œå°±è¨­å®šè³‡è¨Šæº–å‚™ä¸Ÿé€²table 
           	  //cout << "@@@@@@@@@@@@@@@@" << endl;
           	  string nodename = node->name ;
               int pos = 0 ;
@@ -3834,10 +3834,10 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
 		  } // if
           else return node ;
         } // if
-        else { //¦pªG¬O¦btable¸Ì­±ªº 
-          Node * node = ProcessFunc( FuncNodes[i], FuncName, error, Initial_table, FuncType ) ; //¬İ²Ä¤@­Ó­n°µ¬Æ»ò 
+        else { //å¦‚æœæ˜¯åœ¨tableè£¡é¢çš„ 
+          Node * node = ProcessFunc( FuncNodes[i], FuncName, error, Initial_table, FuncType ) ; //çœ‹ç¬¬ä¸€å€‹è¦åšç”šéº¼ 
           if ( error == 0  ){
-          	if ( node->type == "DEFINEDFUNC" ) { //¦pªG¬O³Q©w¸qªºfunction´N³]©w¸ê°T¡A­n¦³ÅÜ¼Æ°Ê§@¤§Ãşªº 
+          	if ( node->type == "DEFINEDFUNC" ) { //å¦‚æœæ˜¯è¢«å®šç¾©çš„functionå°±è¨­å®šè³‡è¨Šï¼Œè¦æœ‰è®Šæ•¸å‹•ä½œä¹‹é¡çš„ 
               string nodename = node->name ;
               int pos = 0 ;
               if ( node->name.size() >= 12 ) { 
@@ -3854,7 +3854,7 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
               parameter[position].type = FuncType ;
             
             } // if
-            else { //³æ¯ÂªºÅÜ¼Æ 
+            else { //å–®ç´”çš„è®Šæ•¸ 
            	  parameter[position].parameter1.clear() ;
               parameter[position].parameter2.clear() ;
               parameter[position].behavior.clear() ;
@@ -3869,7 +3869,7 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
       } // for
       
       //cout << "*************" << temptable.behavior.size() << endl;
-      for ( int i = 0 ; i < temptable.behavior.size() ; i++ ) { //¥h°õ¦æ©w¸qªºfunction 
+      for ( int i = 0 ; i < temptable.behavior.size() ; i++ ) { //å»åŸ·è¡Œå®šç¾©çš„function 
         //cout << temptable.behavior[i]->name << "-----------" << temptable.behavior.size() << endl;
         Node * node = ProcessFunc( temptable.behavior[i], FuncName, error, parameter, FuncType ) ;
         if ( error == 0 ) ;
@@ -3889,12 +3889,12 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
       } // else
     } // else
   } // if
-  else { // ©w¸q(define....)
+  else { // å®šç¾©(define....)
     //cout << "3**********************" << endl;
-    if ( LocalFunc->parameters.size() == 0 ) { // ¨S¦³°Ñ¼Æªº©I¥s 
+    if ( LocalFunc->parameters.size() == 0 ) { // æ²’æœ‰åƒæ•¸çš„å‘¼å« 
       vector<Table> Initial_table = local_table ;
       Node * ans = NULL ;
-      for ( int i = 0 ; i < LocalFunc->function.size() ; i++ ) { //ª½±µ°õ¦æfunction 
+      for ( int i = 0 ; i < LocalFunc->function.size() ; i++ ) { //ç›´æ¥åŸ·è¡Œfunction 
         Node * RunFunc = ProcessFunc( LocalFunc->function[i], FuncName, error, Initial_table, FuncType ) ;
         if ( error == 0 ) ans = RunFunc ;
         else return RunFunc ;
@@ -3906,13 +3906,13 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
       } // if
       else return head ;
     } // if 
-    else { //¦³°Ï°ìÅÜ¼Æ 
-      vector<Table> parameter ; // °Ï°ìÅÜ¼Æ 
+    else { //æœ‰å€åŸŸè®Šæ•¸ 
+      vector<Table> parameter ; // å€åŸŸè®Šæ•¸ 
       vector<Table> Initial_table = local_table ;
 
       int position = 0 ; 
-      for ( int i = 0 ; i < FuncNodes.size() ; i++ ) { //¨úÅÜ¼Æ¡A¬İ¬O¤£¬Otable¤¤ªºÅÜ¼Æ 
-        if ( IsInTable( parameter, LocalFunc->parameters[i], position, FuncType ) ) { // ³Q©w¸q¹L 
+      for ( int i = 0 ; i < FuncNodes.size() ; i++ ) { //å–è®Šæ•¸ï¼Œçœ‹æ˜¯ä¸æ˜¯tableä¸­çš„è®Šæ•¸ 
+        if ( IsInTable( parameter, LocalFunc->parameters[i], position, FuncType ) ) { // è¢«å®šç¾©é 
           Node * node = ProcessFunc( FuncNodes[i], FuncName, error, Initial_table, FuncType ) ;
           if ( error == 0 ) {
           	parameter[position].point = node ; 
@@ -3922,7 +3922,7 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
           } // if
           else return node ;
         } // if  
-        else { // ¥¼³Q©w¸q¹L 
+        else { // æœªè¢«å®šç¾©é 
           Node * node = ProcessFunc( FuncNodes[i], FuncName, error, Initial_table, FuncType ) ;
           if ( error == 0 ) { 
             Table temp ;
@@ -3938,7 +3938,7 @@ NodePtr RunDefFunc( Node * head, string & FuncName, vector<NodePtr> FuncNodes, i
       } // for
 
       Node * ans = NULL ;
-      for ( int i = 0 ; i < LocalFunc->function.size() ; i++ ) { //°õ¦æfunction 
+      for ( int i = 0 ; i < LocalFunc->function.size() ; i++ ) { //åŸ·è¡Œfunction 
         //cout << "*******************" << endl;
         Node * RunFunc = ProcessFunc( LocalFunc->function[i], FuncName, error, parameter, FuncType ) ;   
         if ( error == 0 ) ans = RunFunc ;
@@ -3970,23 +3970,23 @@ NodePtr Lambda( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int &
   } // if
   else {
   	if ( FuncNodes[0]->left == NULL && FuncNodes[0]->right == NULL && FuncNodes[0]->type == "NIL" ) ;
-    else if ( FuncNodes[0]->left == NULL && FuncNodes[0]->right == NULL && FuncNodes[0]->type != "NIL" ) { // ¸­¤l¥u¯à¬Onil
+    else if ( FuncNodes[0]->left == NULL && FuncNodes[0]->right == NULL && FuncNodes[0]->type != "NIL" ) { // è‘‰å­åªèƒ½æ˜¯nil
       error = 2 ;
       FuncName = "lambda" ;
       return head ;       
     } // else if 
     else {
       //cout << "--------------------" << endl;
-      vector<NodePtr> parameter ; // °Ñ¼Æ
+      vector<NodePtr> parameter ; // åƒæ•¸
       Node * node = FuncNodes[0]->left ;
       node = CopyNode( node ) ;
       parameter.push_back( node ) ;
-      GetContent( FuncNodes[0], parameter, error ) ; // ®³©Ò¦³°Ñ¼Æ 
+      GetContent( FuncNodes[0], parameter, error ) ; // æ‹¿æ‰€æœ‰åƒæ•¸ 
       if ( error == 0 ) {
         for ( int i = 0 ; i < parameter.size() ; i++ ) { 
-          if ( parameter[i]->type == "SYMBOL" ) { // ½T»{°Ñ¼Æ³£¬Osymbol 
+          if ( parameter[i]->type == "SYMBOL" ) { // ç¢ºèªåƒæ•¸éƒ½æ˜¯symbol 
             string FuncType = "\0" ;
-            FuncTable( parameter[i]->name, FuncType ) ; //¬İ¬İ¬O¤£¬Oprimitiveªº¨ç¼Æ¡BÅÜ¼Æ 
+            FuncTable( parameter[i]->name, FuncType ) ; //çœ‹çœ‹æ˜¯ä¸æ˜¯primitiveçš„å‡½æ•¸ã€è®Šæ•¸ 
             //cout << "---------------" << FuncType << endl;
             if ( FuncType == "OTHERS" ) temp->parameters.push_back( parameter[i]->name ) ;
             else {
@@ -4023,11 +4023,11 @@ NodePtr Lambda( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int &
 
 NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table> local_table, string & FuncType ){
   Node * func ;
-  FuncType = "\0" ; // FuncType->ªí¥Ü¦pdefine a consªºa 
-  int pos = 0 ; // ¦btableªº¦ì¸m 
+  FuncType = "\0" ; // FuncType->è¡¨ç¤ºå¦‚define a consçš„a 
+  int pos = 0 ; // åœ¨tableçš„ä½ç½® 
   bool local = false ;
   //cout << "..............." << head->name << " " << FuncName << endl;
-  if ( head->left == NULL && head->right == NULL ) { // ¦^¶Çªºµ²ªG 
+  if ( head->left == NULL && head->right == NULL ) { // å›å‚³çš„çµæœ 
     //cout << "1!!!!!!!!!!!!!!!!!!!!!!!!!!!!" << head->name << " " << head->type << endl;
     if ( head->type != "SYMBOL" ) {
     	//cout << "***************************"<< head->name << endl;
@@ -4035,7 +4035,7 @@ NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table>
 	} // if
     else if ( IsInTable( local_table, head->name, pos, FuncType ) ){
 	  //cout << "1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@" << endl;
-	  return local_table[pos].point ; // ¦³local¥Hlocal¬°¥D
+	  return local_table[pos].point ; // æœ‰localä»¥localç‚ºä¸»
     } // else if
     else if ( IsInTable( table, head->name, pos, FuncType ) ) {
       //cout << "2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@" << endl;
@@ -4072,8 +4072,8 @@ NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table>
     else { 
       func = head->left ;
       //cout << "---------------------" << func->name << endl; 
-      if ( IsInTable( local_table, func->name, pos, FuncType ) ) local = true, func = local_table[pos].point ; // ½T»{¬O¤£¬O¨Ï¥Î¨ì³Q©w¸qfunc 
-      else if ( IsInTable( table, func->name, pos, FuncType ) ) func = table[pos].point ; // ½T»{¬O¤£¬O¨Ï¥Î¨ì³Q©w¸qfunc
+      if ( IsInTable( local_table, func->name, pos, FuncType ) ) local = true, func = local_table[pos].point ; // ç¢ºèªæ˜¯ä¸æ˜¯ä½¿ç”¨åˆ°è¢«å®šç¾©func 
+      else if ( IsInTable( table, func->name, pos, FuncType ) ) func = table[pos].point ; // ç¢ºèªæ˜¯ä¸æ˜¯ä½¿ç”¨åˆ°è¢«å®šç¾©func
       //
     } // else
   } // else
@@ -4282,7 +4282,7 @@ NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table>
       	//cout << "HERE*****************" << endl;
       	FuncName = "lambda" ;
       	Node * check = Lambda( head, FuncName, FuncNodes, error, local_table ) ;
-      	//cout << "¡B¡B¡B¡B¡B¡B¡B¡B¡B¡B" << check << " " << check->name  << " " << check->function.size() << endl;
+      	//cout << "ã€ã€ã€ã€ã€ã€ã€ã€ã€ã€" << check << " " << check->name  << " " << check->function.size() << endl;
       	return check ;
 	  } 
       else if ( func->type == "INT" || func->type == "FLOAT" ) {
@@ -4290,7 +4290,7 @@ NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table>
       	return func ;
 	  } // else if
 	  else {
-        if ( func->name == "\0" ){ // ­nnodeµ²ªG¬Otree 
+        if ( func->name == "\0" ){ // è¦nodeçµæœæ˜¯tree 
           error = 8 ;
           return func ;
 		} // if 
@@ -4315,12 +4315,12 @@ NodePtr ProcessFunc( NodePtr head, string & FuncName, int & error, vector<Table>
   else return func ;
 } // ProcessFunc
 
-bool IsExitOver( Node * head, vector<Token> FuncNodes ) { // ¬O¤£¬O¥Îexitªº¤è¦¡over 
+bool IsExitOver( Node * head, vector<Token> FuncNodes ) { // æ˜¯ä¸æ˜¯ç”¨exitçš„æ–¹å¼over 
   if ( FuncNodes.size() != 1 && head->left->name == "exit" && head->right->name == "nil" ) return true ;
   else return false ;
 } // IsExitOver()
 
-void PrintStr( string  str )  { // ¦]À³stringªº¦L¤è¦¡ 
+void PrintStr( string  str )  { // å› æ‡‰stringçš„å°æ–¹å¼ 
   string ans = "\0" ;
   for ( int i = 0 ; i < str.size() ; i++ ) {
     if ( ans == "\0" && str[i] == '\\' ) ans = str[i] ;  
@@ -4342,7 +4342,7 @@ void PrintStr( string  str )  { // ¦]À³stringªº¦L¤è¦¡
   
 } // PrintStr()
 
-void PrettyPrint( Node * head, int & space, int & num, bool & changeL ) { // ªÅ®æ , ( «á±q·s±Æª© 
+void PrettyPrint( Node * head, int & space, int & num, bool & changeL ) { // ç©ºæ ¼ , ( å¾Œå¾æ–°æ’ç‰ˆ 
   //cout << "PRETTYPRINT--------------" << endl;
   if ( head == NULL ) ; //cout << "1-----------------" << endl ;
   
@@ -4413,8 +4413,8 @@ void PrettyPrint( Node * head, int & space, int & num, bool & changeL ) { // ªÅ®
  
 } // PrettyPrint() 
 
-void SmalltoBIg( string & FuncName ) { // ¤p¼g¦Ü¤j¼g
-  for ( int i = 0 ; i < FuncName.size() ; i++ ) { // Âà¦¨¤j¼g°j°é
+void SmalltoBIg( string & FuncName ) { // å°å¯«è‡³å¤§å¯«
+  for ( int i = 0 ; i < FuncName.size() ; i++ ) { // è½‰æˆå¤§å¯«è¿´åœˆ
     if ( FuncName[i] >= 'a' && FuncName[i] <= 'z' ) FuncName[i] = FuncName[i] - 32 ;  
   } // for
 } // Small_to_BIg()
@@ -4433,7 +4433,7 @@ void PrintErr_func( Node * head, int error, string FuncName ) {
   else if ( error == 8 ) cout << "ERROR (attempt to apply non-function) : " ;  
   else if ( error == 10 ) cout << "ERROR (unbound symbol) : "  ;  
   else if ( error == 11 ) {
-    SmalltoBIg(  FuncName ) ; // FuncNameÅÜ¤j¼g 
+    SmalltoBIg(  FuncName ) ; // FuncNameè®Šå¤§å¯« 
     cout << "ERROR (level of " << FuncName << ")" ; 
   } // else if
 
@@ -4446,12 +4446,12 @@ void PrintErr_func( Node * head, int error, string FuncName ) {
       bool changeL = true ;
 
       cout << "( " ; 
-      PrettyPrint( head, space, num, changeL ) ; // ¦L¾ğ¥X¨Ó 
+      PrettyPrint( head, space, num, changeL ) ; // å°æ¨¹å‡ºä¾† 
     } // else
   } // else if
 } // PrintErr_func()
 
-void PrintErr_token( vector<Token> & node, int error, int line, int column ) { //nodeªº¿ù»~ 
+void PrintErr_token( vector<Token> & node, int error, int line, int column ) { //nodeçš„éŒ¯èª¤ 
   int pos = node.size() - 1 ;
 
   if ( error == 1 ) {
@@ -4471,27 +4471,27 @@ void PrintErr_token( vector<Token> & node, int error, int line, int column ) { /
 } // PrintErr_token()
 
 int main() {
-  int error = 0, line = 1, column = 1 ; // error->¿ù»~¥N½X, line->¦æ¼Æ, column->²Ä´X­Ó¦r¤¸
-  int count = 0, ErrorFunc = 0 ; // count->«Ø¾ğ­point¼Æ¾¹ , ErrorFunc->functionª©¿ù»~¥N½X,FuncType->func¥N¸¹ 
-  bool eof = false, dot = false, ChangeLine = false ; // eof->eof¬O§_¥X²{, dot->«Ø¾ğ®É¬O§_¹J¨ìÂI
-  bool exit = false, Newline = false ; // exit->¬O§_¬O¥ÎEXITµ²§ô  
-  NodePtr head = NULL, parent = NULL ; // head->¨C´Ê¾ğªº¶}ÀY, parent->¨C­Ó¤lµ²ÂIªº¤÷¤l¾ğ¦ì¸m 
+  int error = 0, line = 1, column = 1 ; // error->éŒ¯èª¤ä»£ç¢¼, line->è¡Œæ•¸, column->ç¬¬å¹¾å€‹å­—å…ƒ
+  int count = 0, ErrorFunc = 0 ; // count->å»ºæ¨¹è¨ˆointæ•¸å™¨ , ErrorFunc->functionç‰ˆéŒ¯èª¤ä»£ç¢¼,FuncType->funcä»£è™Ÿ 
+  bool eof = false, dot = false, ChangeLine = false ; // eof->eofæ˜¯å¦å‡ºç¾, dot->å»ºæ¨¹æ™‚æ˜¯å¦é‡åˆ°é»
+  bool exit = false, Newline = false ; // exit->æ˜¯å¦æ˜¯ç”¨EXITçµæŸ  
+  NodePtr head = NULL, parent = NULL ; // head->æ¯æ£µæ¨¹çš„é–‹é ­, parent->æ¯å€‹å­çµé»çš„çˆ¶å­æ¨¹ä½ç½® 
   vector<Token> workspace ; // list->tokenlist
-  vector<Table> local_table ; // ©w¸qªí 
-  string FuncName = "\0",  FuncType = "\0" ; // FuncName->func¦WºÙ 
+  vector<Table> local_table ; // å®šç¾©è¡¨ 
+  string FuncName = "\0",  FuncType = "\0" ; // FuncName->funcåç¨± 
   string nextToken = "\0" ;
   cout << "Welcome to OurScheme!" ;
   cout << "\n" ;
   
   char temp = '\0' ;
   while (  temp != '\n' ) {
-    // ¶}ÀY²Ä¤@¦æ 
+    // é–‹é ­ç¬¬ä¸€è¡Œ 
     scanf( "%c", &temp ) ;
   } // while
    
-  while ( !eof && !exit ) { // ¤£Â_°õ¦æ°Ê§@ª½¨ì¿é¤Jexit©Î¬Oeof 
+  while ( !eof && !exit ) { // ä¸æ–·åŸ·è¡Œå‹•ä½œç›´åˆ°è¼¸å…¥exitæˆ–æ˜¯eof 
     cout << "\n> " ;
-    // ¤@­Ó¦r¤@­Ó¦rÅª¡Aª½¨ì¦³²Å¦Xªº¥y¤l©Î¤£²Å¦X¤åªk 
+    // ä¸€å€‹å­—ä¸€å€‹å­—è®€ï¼Œç›´åˆ°æœ‰ç¬¦åˆçš„å¥å­æˆ–ä¸ç¬¦åˆæ–‡æ³• 
     
     //cout << "BEGING READ SEXP-------------------------" << endl;
     ReadSExp( workspace, error, eof, line, column, nextToken, ChangeLine, Newline ) ;
@@ -4502,23 +4502,23 @@ int main() {
 	}
     */
     //cout << "ERROR----------------------" << error << endl ; 
-	if ( error == 0 ) { // ¨S¦³¿ù»~
-    // ¦Ò¼{ª½±µeofªº°İÃD 
+	if ( error == 0 ) { // æ²’æœ‰éŒ¯èª¤
+    // è€ƒæ…®ç›´æ¥eofçš„å•é¡Œ 
       vector<LP> lpinfo ;
       //cout << "BUILD TREE------------------------------------" << endl;
-      BuildTree( workspace, head, parent, count, dot, lpinfo ) ; // «Ø¾ğ
+      BuildTree( workspace, head, parent, count, dot, lpinfo ) ; // å»ºæ¨¹
       //cout << head->right->left->name << endl;
       //cout << "END BUILD TREE----------------------------" << endl ;
-      exit = IsExitOver( head, workspace ) ; // ¬O§_µ²§ô  
+      exit = IsExitOver( head, workspace ) ; // æ˜¯å¦çµæŸ  
                 
       if ( !exit ) {
 	    //cout << "NOT EXIT-------------------------------" << endl; 
-	    bool pchange = true ; // ¬O§_´«¦æ
-        int space = 2, printIndex = 2 ; // spaceªÅ®æ¼Æ, printIndex->²{¦b¦Lªº¦ì¸m 
+	    bool pchange = true ; // æ˜¯å¦æ›è¡Œ
+        int space = 2, printIndex = 2 ; // spaceç©ºæ ¼æ•¸, printIndex->ç¾åœ¨å°çš„ä½ç½® 
         //PrettyPrint( head, space, printIndex, pchange ) ;
         //cout << workspace.size() << endl;
         if ( workspace.size() == 1 ) {
-          int tposition = 0 ; // tableªº¦ì¸m 
+          int tposition = 0 ; // tableçš„ä½ç½® 
           //cout << "----------------" << endl;
 		  //cout << workspace[0].name << " " << workspace[0].type << endl ;
           if ( workspace[0].type != "SYMBOL" || IsInTable( table, workspace[0].name, tposition, FuncType ) ) {
@@ -4537,10 +4537,10 @@ int main() {
               PrintStr( table[tposition].point->name  ) ;
             else { 
               cout << "( " ; 
-              PrettyPrint( table[tposition].point, space, printIndex, pchange ) ; // ¦L¾ğ¥X¨Ó
+              PrettyPrint( table[tposition].point, space, printIndex, pchange ) ; // å°æ¨¹å‡ºä¾†
             } // else 
           } // if
-          else { //´N¬O©w¸qªºÅÜ¼Æ 
+          else { //å°±æ˜¯å®šç¾©çš„è®Šæ•¸ 
             Node * node = FuncTable( workspace[0].name, FuncType ) ;
             
             if ( FuncType == "OTHERS" ) PrintErr_func( head->left, 10, workspace[0].name ) ;
@@ -4558,7 +4558,7 @@ int main() {
 		  } //
 		  */
           //if( node == NULL ) cout << "!!!!!!!!!!!!!!!!!!!" << endl;
-          int tposition = 0 ; // ªíªº¦ì¸m
+          int tposition = 0 ; // è¡¨çš„ä½ç½®
           string str = "\0" ;
           IsInTable( table, head->left->name, tposition, FuncType ) ;
           
@@ -4568,7 +4568,7 @@ int main() {
           if ( head->left != NULL && ( head->left->name == "clean-environment" || str == "#<procedure clean-environment>" ) && ErrorFunc == 0 ) 
 		    FuncName = "\0" ;
           else if ( head->left != NULL && ( head->left->name == "define" || str == "#<procedure define>" ) && ErrorFunc == 0 ) 
-		    FuncName = "\0" ; // ¬°¤Fdefine¦C¦L¥Î 
+		    FuncName = "\0" ; // ç‚ºäº†defineåˆ—å°ç”¨ 
           else if ( head->left != NULL && ( head->left->name == "exit" || str == "#<procedure exit>" ) && ErrorFunc == 0 ) {  
             exit = true ;
             FuncName = "\0" ;
@@ -4582,7 +4582,7 @@ int main() {
             else {
               cout << "( " ; 
               //cout << "+++++++++++++++++" << endl;
-              PrettyPrint( node, space, printIndex, pchange ) ; // ¦L¾ğ¥X¨Ó
+              PrettyPrint( node, space, printIndex, pchange ) ; // å°æ¨¹å‡ºä¾†
             } // else
           } // else if
           else PrintErr_func( node, ErrorFunc, FuncName ) ;
@@ -4593,16 +4593,16 @@ int main() {
         
       } // if
       
-      if ( eof && !exit ) PrintErr_token( workspace, 4, line, column )  ;  // ³Ì«á¦³eof 
-      else Newline = true ; // ¥Nªí¦¹¦æ¦³¦^¶Ç¹LªF¦è  
+      if ( eof && !exit ) PrintErr_token( workspace, 4, line, column )  ;  // æœ€å¾Œæœ‰eof 
+      else Newline = true ; // ä»£è¡¨æ­¤è¡Œæœ‰å›å‚³éæ±è¥¿  
     } // if
     else {
-      PrintErr_token( workspace, error, line, column ) ; // ¦L¥X¿ù»~¥N½X 
+      PrintErr_token( workspace, error, line, column ) ; // å°å‡ºéŒ¯èª¤ä»£ç¢¼ 
       if ( eof && error != 4 ) PrintErr_token( workspace, 4, line, column )  ;
       
     } // else
     
-    // ªì©l¤Æ±M°Ï 
+    // åˆå§‹åŒ–å°ˆå€ 
     head = NULL ;
     parent = NULL ;
     count = 0 ;
@@ -4613,7 +4613,7 @@ int main() {
     ChangeLine = false ;
     line = 1 ;
     column = 1 ;
-    // PROJ 2 ªì©l¤Æ±M°Ï
+    // PROJ 2 åˆå§‹åŒ–å°ˆå€
     FuncType = "\0" ; 
     workspace.clear() ;
 	  

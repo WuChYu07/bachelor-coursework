@@ -146,8 +146,8 @@ class FCFS{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-				for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+				for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 					if( buffer[index].arrival > buffer[index+1].arrival )
 						swap( index, index+1 );
 					else if( buffer[index].arrival == buffer[index+1].arrival ){
@@ -185,7 +185,7 @@ class FCFS{
 			vector<Data> q ;
 			int ts = 0 ;
 			while( num < buffer.size() || !q.empty() ){
-				//ß‚™F¶Ë©Ò§Jqueue 
+				//ÊääÊù±Ë•øÊîæÂÖ•queue 
 				while( time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
@@ -201,7 +201,7 @@ class FCFS{
 					
 				} // if
 				else{
-					//¶A∂}©l∫‚Æ…∂°
+					//ÂÜçÈñãÂßãÁÆóÊôÇÈñì
 					
 					Data Running = q.front() ;
 					//cout << Running.id << "-------------------" << Running.burst << endl;
@@ -389,8 +389,8 @@ class RR{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-				for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+				for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 					if( buffer[index].arrival > buffer[index+1].arrival )
 						swap( index, index+1 );
 					else if( buffer[index].arrival == buffer[index+1].arrival ){
@@ -429,13 +429,13 @@ class RR{
 			int last = 0 ;
 			//cout << "QUEUE RR----------------------------" << endl;
 			while( num < buffer.size() || !q.empty() ){
-				//ß‚™F¶Ë©Ò§Jqueue 
+				//ÊääÊù±Ë•øÊîæÂÖ•queue 
 				while( num < buffer.size() && time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
 				
-				//¶≥¥´§H™∫∏‹ts¬k0 
+				//ÊúâÊèõ‰∫∫ÁöÑË©±tsÊ≠∏0 
 				if( !q.empty() && last == q.front().id ) ; 
 				else ts = 0 ;
 				
@@ -450,7 +450,7 @@ class RR{
 					
 				} // if
 				else{
-					//¶A∂}©l∫‚Æ…∂°
+					//ÂÜçÈñãÂßãÁÆóÊôÇÈñì
 					
 					Data Running = q.front() ;
 					//cout << Running.id << "-------------------" << Running.burst << endl;
@@ -646,8 +646,8 @@ class SJF{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-				for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+				for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 					if( buffer[index].arrival > buffer[index+1].arrival )
 						swap( index, index+1 );
 					else if( buffer[index].arrival == buffer[index+1].arrival ){
@@ -695,7 +695,7 @@ class SJF{
 			vector<Data> q ;
 			int ts = 0 ;
 			while( num < buffer.size() || !q.empty() ){
-				//ß‚™F¶Ë©Ò§Jqueue 
+				//ÊääÊù±Ë•øÊîæÂÖ•queue 
 				while( time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
@@ -712,7 +712,7 @@ class SJF{
 					
 				} // if
 				else{
-					//¶A∂}©l∫‚Æ…∂°
+					//ÂÜçÈñãÂßãÁÆóÊôÇÈñì
 					
 					Data Running = q.front() ;
 					//cout << Running.id << "-------------------" << Running.burst << endl;
@@ -745,8 +745,8 @@ class SJF{
 						} // while
 						
 						int n = q.size() ;
-						for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-							for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+						for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+							for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 								if( q[index].burst > q[index+1].burst ){
 									Data temp ; 
 									temp = q[index] ;
@@ -921,8 +921,8 @@ class SRTF{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-				for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+				for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 					if( buffer[index].arrival > buffer[index+1].arrival )
 						swap( index, index+1 );
 					else if( buffer[index].arrival == buffer[index+1].arrival ){
@@ -972,15 +972,15 @@ class SRTF{
 			int ts = 0 ;
 			int last = 0 ;
 			while( num < buffer.size() || !q.empty() ){
-				//ß‚™F¶Ë©Ò§Jqueue 
+				//ÊääÊù±Ë•øÊîæÂÖ•queue 
 				while( time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
 				
 				int n = q.size() ;
-				for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-					for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+				for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+					for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 						if( q[index].burst > q[index+1].burst ){
 							Data temp ; 
 							temp = q[index] ;
@@ -1006,7 +1006,7 @@ class SRTF{
 					
 				} // if
 				else{
-					//¶A∂}©l∫‚Æ…∂°
+					//ÂÜçÈñãÂßãÁÆóÊôÇÈñì
 					
 					Data Running = q.front() ;
 					//cout << Running.id << "-------------------" << Running.burst << endl;
@@ -1039,8 +1039,8 @@ class SRTF{
 						} // while
 						
 						int n = q.size() ;
-						for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-							for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+						for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+							for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 								if( q[index].burst > q[index+1].burst ){
 									Data temp ; 
 									temp = q[index] ;
@@ -1215,8 +1215,8 @@ class HRRN{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-				for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+				for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 					if( buffer[index].arrival > buffer[index+1].arrival )
 						swap( index, index+1 );
 					else if( buffer[index].arrival == buffer[index+1].arrival ){
@@ -1262,7 +1262,7 @@ class HRRN{
 			vector<Data> q ;
 			int ts = 0 ;
 			while( num < buffer.size() || !q.empty() ){
-				//ß‚™F¶Ë©Ò§Jqueue 
+				//ÊääÊù±Ë•øÊîæÂÖ•queue 
 				while( time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
@@ -1279,7 +1279,7 @@ class HRRN{
 					
 				} // if
 				else{
-					//¶A∂}©l∫‚Æ…∂°
+					//ÂÜçÈñãÂßãÁÆóÊôÇÈñì
 					
 					Data Running = q.front() ;
 					//cout << Running.id << "-------------------" << Running.burst << endl;
@@ -1318,8 +1318,8 @@ class HRRN{
 						}
 						
 						int n = q.size() ;
-						for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-							for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+						for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+							for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 								if( q[index].response < q[index+1].response ){
 									Data temp ; 
 									temp = q[index] ;
@@ -1498,8 +1498,8 @@ class PPRR{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-				for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+				for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 					if( buffer[index].arrival > buffer[index+1].arrival )
 						swap( index, index+1 );
 					else if( buffer[index].arrival == buffer[index+1].arrival ){
@@ -1550,15 +1550,15 @@ class PPRR{
 			int ts = 0 ;
 			int last = 0 ;
 			while( num < buffer.size() || !q.empty() ){
-				//ß‚™F¶Ë©Ò§Jqueue 
+				//ÊääÊù±Ë•øÊîæÂÖ•queue 
 				while( time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
 				
 				int n = q.size() ;
-				for( int pass = 1 ; pass < n ; ++pass ){ // ®C§@¶∏≥£∑|±N≥Ã§j≠»©Ò¶b≥Ã´· 
-					for( int index = 0 ; index < n - pass ; index++ ){ //≥Ã´·≠±§£•Œ¿À¨d°A¶]¨∞§@©w¨O≥Ã§j°A©“•H®C§@¶∏¿À¨d™∫¶∏º∆¥Ó§÷°C 
+				for( int pass = 1 ; pass < n ; ++pass ){ // ÊØè‰∏ÄÊ¨°ÈÉΩÊúÉÂ∞áÊúÄÂ§ßÂÄºÊîæÂú®ÊúÄÂæå 
+					for( int index = 0 ; index < n - pass ; index++ ){ //ÊúÄÂæåÈù¢‰∏çÁî®Ê™¢Êü•ÔºåÂõ†ÁÇ∫‰∏ÄÂÆöÊòØÊúÄÂ§ßÔºåÊâÄ‰ª•ÊØè‰∏ÄÊ¨°Ê™¢Êü•ÁöÑÊ¨°Êï∏Ê∏õÂ∞ë„ÄÇ 
 						if( q[index].priority > q[index+1].priority ){
 							Data temp ; 
 							temp = q[index] ;
@@ -1600,7 +1600,7 @@ class PPRR{
 					
 				} // if
 				else{
-					//¶A∂}©l∫‚Æ…∂°
+					//ÂÜçÈñãÂßãÁÆóÊôÇÈñì
 					
 					Data Running = q.front() ;
 					//cout << Running.id << "-------------------" << Running.burst << endl;

@@ -55,8 +55,8 @@ class M1{
 		
 		void bubblesort(){
 			int n = buffer.size() ;
-			for( int pass = 1 ; pass < n ; ++pass ){ // ¨C¤@¦¸³£·|±N³Ì¤j­È©ñ¦b³Ì«á 
-				for( int index = 0 ; index < n - pass ; index++ ){ //³Ì«á­±¤£¥ÎÀË¬d¡A¦]¬°¤@©w¬O³Ì¤j¡A©Ò¥H¨C¤@¦¸ÀË¬dªº¦¸¼Æ´î¤Ö¡C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // æ¯ä¸€æ¬¡éƒ½æœƒå°‡æœ€å¤§å€¼æ”¾åœ¨æœ€å¾Œ 
+				for( int index = 0 ; index < n - pass ; index++ ){ //æœ€å¾Œé¢ä¸ç”¨æª¢æŸ¥ï¼Œå› ç‚ºä¸€å®šæ˜¯æœ€å¤§ï¼Œæ‰€ä»¥æ¯ä¸€æ¬¡æª¢æŸ¥çš„æ¬¡æ•¸æ¸›å°‘ã€‚ 
 					if( buffer[index] > buffer[index+1] )
 						swap( index, index+1 );
 				} // for
@@ -362,7 +362,7 @@ class M3 {
 			int status ;
 			pid_t pid[k] ;
 			int nump = 0 ;
-			//³Ð«Øpipe 
+			//å‰µå»ºpipe 
 			for (int i = 0 ; i < np ; i++) {
 		        if (pipe(pipe_arr[i]) < 0) {
 		            perror("pipe error");
@@ -445,7 +445,7 @@ class M3 {
 			//int status ;
 			pid_t mpid[k] ;
 			 
-			//³Ð«Øpipe 
+			//å‰µå»ºpipe 
 			for (int i = 0; i < np ; i++) {
 		        if (pipe(mpipe_arr[i]) < 0) {
 		            perror("pipe error") ;
@@ -588,7 +588,7 @@ void bubblesort( int first, int last ){
 } // end of bubblesort
 
 void* bubblesort(void* arg){
-    int NumberOfthread = number++ ; //²Ä´X­Óthread 
+    int NumberOfthread = number++ ; //ç¬¬å¹¾å€‹thread 
     
     int first = NumberOfthread * (buffer.size()/k) ;
     int last = first + (buffer.size()/k) ;
@@ -734,7 +734,7 @@ class M4{
 			number = 0 ;
 			pthread_t thread[k] ;
 			
-			for(int i = 0; i < k ; i++){ //²£¥Ík­Óthread°µbubbleosrt
+			for(int i = 0; i < k ; i++){ //ç”¢ç”Ÿkå€‹threadåšbubbleosrt
 				pthread_create(&thread[i], NULL, bubblesort, (void*)NULL);                
 			} // for
         	

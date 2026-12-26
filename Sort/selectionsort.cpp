@@ -4,9 +4,9 @@ using namespace std;
 
 class Selectionsort{
 	/*
-	Selection sort:¿ï¾Ü³Ì¤j©Î³Ì¤pªº©ñ¦b­º¦ì©Î§À¦ì(³Ì®tªº)¡AÀuÂI¤£»İ­n·h°Ê¤Ó¦h
-	Worst case(¶¶§ÇÄA¨ì) comparsion/move: O(n^2) /O(n)
-	Best case(±Æ¦n¶¶§Ç) comparsion/move: O(n)/O(n), if ( largest != latest ) swap();=>O(1)
+	Selection sort:é¸æ“‡æœ€å¤§æˆ–æœ€å°çš„æ”¾åœ¨é¦–ä½æˆ–å°¾ä½(æœ€å·®çš„)ï¼Œå„ªé»ä¸éœ€è¦æ¬å‹•å¤ªå¤š
+	Worst case(é †åºé¡›åˆ°) comparsion/move: O(n^2) /O(n)
+	Best case(æ’å¥½é †åº) comparsion/move: O(n)/O(n), if ( largest != latest ) swap();=>O(1)
 	*/
 
 	int A[10] = { 2, 4, 8, 10, 1, 3, 5, 7, 9, 0 } ;

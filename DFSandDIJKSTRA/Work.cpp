@@ -69,14 +69,14 @@ class DJK{
 	public:
 		vector<int> dijkstra() {
 		    int numVertices = Vlist.size();
-		    vector<int> distance(numVertices, INT_MAX);  // °O¿ı±q°_ÂI¨ì¨C­Ó¸`ÂIªº¶ZÂ÷
-		    vector<bool> visited(numVertices, false);     // °O¿ı¸`ÂI¬O§_¤w³X°İ
+		    vector<int> distance(numVertices, INT_MAX);  // è¨˜éŒ„å¾èµ·é»åˆ°æ¯å€‹ç¯€é»çš„è·é›¢
+		    vector<bool> visited(numVertices, false);     // è¨˜éŒ„ç¯€é»æ˜¯å¦å·²è¨ªå•
 		
-		    distance[0] = 0;  // ±q°_ÂI¨ì¦Û¤vªº¶ZÂ÷¬°0
+		    distance[0] = 0;  // å¾èµ·é»åˆ°è‡ªå·±çš„è·é›¢ç‚º0
 		
-		    // ¨Ï¥Î³Ì¤p°ï¨Ó§ä¨ì¶ZÂ÷³Ì¤pªº¸`ÂI
+		    // ä½¿ç”¨æœ€å°å †ä¾†æ‰¾åˆ°è·é›¢æœ€å°çš„ç¯€é»
 		    priority_queue<pair<int, int>, vector<pair<int, int> >, greater<pair<int, int> > > pq;
-		    pq.push({0, 0}); //{ ¸`ÂI¶ZÂ÷¡A¸`ÂI½s¸¹ } 
+		    pq.push({0, 0}); //{ ç¯€é»è·é›¢ï¼Œç¯€é»ç·¨è™Ÿ } 
 		
 		    while (!pq.empty()) {
 		        int current = pq.top().second;
@@ -90,7 +90,7 @@ class DJK{
 		            int neighbor = Vlist[current].p[i].destination;
 		            int weight = Vlist[current].p[i].weight;
 		
-		            // ¦pªG³q¹L·í«e¸`ÂI¨ì¹F¾F©~§óªñ¡A«h§ó·s¶ZÂ÷
+		            // å¦‚æœé€šéç•¶å‰ç¯€é»åˆ°é”é„°å±…æ›´è¿‘ï¼Œå‰‡æ›´æ–°è·é›¢
 		            if(distance[current] != INT_MAX && distance[current] + weight < distance[neighbor]) {
 		                distance[neighbor] = distance[current] + weight;
 		                pq.push({distance[neighbor], neighbor});
@@ -337,7 +337,7 @@ class Run{
 			for( int i = 0 ; i < Vlist.size() ; i++ ){
 				for( int j = 0 ; j < Vlist[i].p.size() ; j++ ){
 					 
-					for( int index = 0 ; index < Vlist[i].p.size()-1 ; index++ ){ //³Ì«á­±¤£¥ÎÀË¬d¡A¦]¬°¤@©w¬O³Ì¤j¡A©Ò¥H¨C¤@¦¸ÀË¬dªº¦¸¼Æ´î¤Ö¡C 
+					for( int index = 0 ; index < Vlist[i].p.size()-1 ; index++ ){ //æœ€å¾Œé¢ä¸ç”¨æª¢æŸ¥ï¼Œå› ç‚ºä¸€å®šæ˜¯æœ€å¤§ï¼Œæ‰€ä»¥æ¯ä¸€æ¬¡æª¢æŸ¥çš„æ¬¡æ•¸æ¸›å°‘ã€‚ 
 						if( Vlist[i].p[index].weight > Vlist[i].p[index+1].weight )
 							swap( index, index+1, i );
 						else if( Vlist[i].p[index].destination < Vlist[i].p[index+1].destination )

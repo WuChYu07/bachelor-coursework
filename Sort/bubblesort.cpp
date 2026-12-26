@@ -3,10 +3,10 @@ using namespace std ;
 
 class Bubblesort{
 	/*
-	Bubble sort:¬Û¾F¨â­Ó¤ñ¸û¡A³Ì¤p(¥Ñ¥k©¹¥ª)¡A³Ì¤j(¥Ñ¥ª©¹¥k)
-	Worst case:¶¶§ÇÄA¨ì  Best case:±Æ¦n¶¶§Ç 
+	Bubble sort:ç›¸é„°å…©å€‹æ¯”è¼ƒï¼Œæœ€å°(ç”±å³å¾€å·¦)ï¼Œæœ€å¤§(ç”±å·¦å¾€å³)
+	Worst case:é †åºé¡›åˆ°  Best case:æ’å¥½é †åº 
 	worst case comparsion/move: O(n^2) /O(n^2)  
-	Best case comparsion/move: O(n^2)/O(n^2), ¥[¤W§PÂ_¬O§_±Æ¦nBest case:O(n)
+	Best case comparsion/move: O(n^2)/O(n^2), åŠ ä¸Šåˆ¤æ–·æ˜¯å¦æ’å¥½Best case:O(n)
 	*/
 	
 	int A[10] = { 2, 4, 8, 10, 1, 3, 5, 7, 9, 0 } ;
@@ -15,8 +15,8 @@ class Bubblesort{
 	public:
 		
 		void bubblesort(){
-			for( int pass = 1 ; pass < n ; ++pass ){ // ¨C¤@¦¸³£·|±N³Ì¤j­È©ñ¦b³Ì«á 
-				for( int index = 0 ; index < n - pass ; index++ ){ //³Ì«á­±¤£¥ÎÀË¬d¡A¦]¬°¤@©w¬O³Ì¤j¡A©Ò¥H¨C¤@¦¸ÀË¬dªº¦¸¼Æ´î¤Ö¡C 
+			for( int pass = 1 ; pass < n ; ++pass ){ // æ¯ä¸€æ¬¡éƒ½æœƒå°‡æœ€å¤§å€¼æ”¾åœ¨æœ€å¾Œ 
+				for( int index = 0 ; index < n - pass ; index++ ){ //æœ€å¾Œé¢ä¸ç”¨æª¢æŸ¥ï¼Œå› ç‚ºä¸€å®šæ˜¯æœ€å¤§ï¼Œæ‰€ä»¥æ¯ä¸€æ¬¡æª¢æŸ¥çš„æ¬¡æ•¸æ¸›å°‘ã€‚ 
 					if( A[index] > A[index+1] )
 						swap( index, index+1 );
 				}// for

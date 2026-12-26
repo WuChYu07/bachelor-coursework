@@ -4,16 +4,16 @@ using namespace std;
 
 class Mergesort{
 	/*
-	Merge sort(¦X¨Ö±Æ§Ç)
+	Merge sort(åˆä½µæ’åº)
 	-A recursive sorting algorithm
 	-Performance is independent of the initial order of the array item.
 	-Strategy
-	 -Divide an array into halves(¥ı:¤À²Õ)
-	 -Sort each half(¦U¦Û±Æ§Ç)
-	 -Merge the sort halves into one sorted array(«á:¦X¨Ö)
+	 -Divide an array into halves(å…ˆ:åˆ†çµ„)
+	 -Sort each half(å„è‡ªæ’åº)
+	 -Merge the sort halves into one sorted array(å¾Œ:åˆä½µ)
 	 -Divide-and-conquer
-	ÀuÂI:Mergesort is an extremely fast algorithm.
-	¯ÊÂI: Mergesort requires a second array as large as the original array.
+	å„ªé»:Mergesort is an extremely fast algorithm.
+	ç¼ºé»: Mergesort requires a second array as large as the original array.
 	O(n*log2n)
 
 	*/

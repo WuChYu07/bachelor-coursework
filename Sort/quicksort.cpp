@@ -4,16 +4,16 @@ using namespace std;
 
 class Quicksort{
 	/*
-	Quicksort(§Ö³t±Æ§Ç)
+	Quicksort(å¿«é€Ÿæ’åº)
 	-Choose a pivot
-	-Partition the array about pivot(¥ı:¤À²Õ(¶bªº¦ì¸m 
+	-Partition the array about pivot(å…ˆ:åˆ†çµ„(è»¸çš„ä½ç½® 
 		item < pivot
 		item >= pivot
 		Piovt is in correct sorted 	posistion
-	-sort the left section(«á:»¼°j 
+	-sort the left section(å¾Œ:éè¿´ 
 	-sort the right section 
 		 
-	Worst case(±Æ¦n¶¶§Ç):O(n^2)
+	Worst case(æ’å¥½é †åº):O(n^2)
 	Average case:O(n*log2n)
  
 	*/
