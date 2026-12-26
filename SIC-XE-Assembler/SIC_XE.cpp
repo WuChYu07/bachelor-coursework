@@ -477,6 +477,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table1.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} //BuildTable1()
 		
 		bool BuildTable2(){
@@ -505,6 +506,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table2.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} // BuildTable2()
 		
 		bool BuildTable3(){
@@ -535,6 +537,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table3.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} //BuildTable3()
 		
 		bool BuildTable4(){
@@ -563,6 +566,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table4.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} //BuildTable4()
 		
 		void BuildotherTable(){
@@ -689,7 +693,7 @@ class Run{
 				if( temp != "" ) workspace.push_back(temp) ;
 				
 				SetFormat() ;
-				if( str[str.length()-1] == '\r' || str[str.length()-1] == '\n' ) str.erase(str.end()-1) ;	
+				if( str.length() > 0 && ( str[str.length()-1] == '\r' || str[str.length()-1] == '\n' ) ) str.erase(str.end()-1) ;	
 				
 				/*
 				for( int i = 0 ; i < workspace.size() ; i++ ){
@@ -729,6 +733,7 @@ class Run{
 			pass++ ;
 			
 			infile.close() ;
+			return true ;
 		} // Gettoken()
 		
 		void Pass1(){
@@ -777,25 +782,31 @@ class Run{
 									ttempc.str = Table7[j].symbol + "\t" + "WORD" ;
 									ttempc.opcode = s ;
 									int a = StringtoInt(s) ;
+									char w[100] = {0} ;
+									sprintf( w, "%06x", a ) ;
+									ttempc.opcode = w ;
 									
-									SetLiteral( Table7[j].symbol, a ) ;
+									SetLiteral( Table7[j].symbol, location ) ; //literal的位址就是放進來的位置 
 									location = location + 3 ;
 								} // if
 								else{ //建成byte
 									ttempc.str = Table7[j].symbol + "\t" + "BYTE" ;
-									bool isNum  = IsaNum(s) ;
+									SetLiteral( Table7[j].symbol, location ) ; //literal的位址就是放進來的位置 
+									bool hasQuote = s.size() > 3 && s[1] == '\'' ;
 						
-									if( isNum == true ){ //是數字可以直接放上去，兩個數字加一個location 
+									if( hasQuote && s[0] == 'X' ){ //X'05'已經是16進位，兩個數字加一個location 
+										s = s.substr( 2, s.size()-3 ) ;
 										location = location + (s.size()+1)/2;
 										ttempc.opcode = s ;
 									} // if
-									else { //不是數字就是字母，直接將每個字母翻machine code後合併 
+									else { //C'EOF'取出引號裡的字，每個字母翻machine code後合併 
+										if( hasQuote && s[0] == 'C' ) s = s.substr( 2, s.size()-3 ) ;
 										location = location + s.size() ;
 										
 										string temp ;
 										for( int j = 0 ; j < s.size() ; j++ ){
 											char ss[100]={0} ;
-											sprintf(ss, "%2x", (int)s[j] );
+											sprintf(ss, "%02x", (int)s[j] );
 											temp = temp + ss ;
 										} // of
 										
@@ -907,7 +918,7 @@ class Run{
 								if( FindSymbol( workspace[i+1] ) ){
 									
 									GetIntSymbol( workspace[i+1], a ) ;
-									SetSymbol( workspace[i+1], a ) ;
+									SetSymbol( workspace[i-1], a ) ;
 								} // if
 								else {
 									a = StringtoInt( workspace[i+1] ) ;
@@ -1171,11 +1182,11 @@ class Run{
 							record[time].opcode = Pass2Combine( Opcode1, "0000" ) ;
 						else{
 							if( IsaNum( workspace[i+1] ) ){ //直接是address 
-								string t = workspace[i] ;
+								string t = workspace[i+1] ;
 								
 								int a = StringtoInt(t) ;
 								char s[100] = {0} ;
-								sprintf( s, "%05hx", a ) ;
+								sprintf( s, "%05x", a ) ;
 								string temp = s ;
 								if( temp.length() > 5 ) temp = temp.substr( temp.length()-5, temp.length()-1) ;
 								
@@ -1193,7 +1204,7 @@ class Run{
 									o = StringtoInt( t ) ;
 										
 									char s[100] = {0} ;
-									sprintf( s, "%05hx", o ) ;
+									sprintf( s, "%05x", o ) ;
 									string temp = s ;
 									if( temp.length() > 5 )
 										temp = temp.substr( temp.length()-5, temp.length()-1) ;
@@ -1207,6 +1218,9 @@ class Run{
 									else if( GetIntLiteral( t, a ) ) ;
 									else t = "Undefine Symbol!" ;
 									
+									char s[100] = {0} ;
+									sprintf( s, "%05x", a ) ;
+									Opcode2 = s ;
 								} // else
 								
 							} // else if
@@ -1218,11 +1232,7 @@ class Run{
 							if( done == true ) ;
 							else{
 								
-								if( Opcode2.length() < 5 ){
-									for( int i = 0 ; i < 5 - Opcode2.length() ; i++ ){
-										Opcode2 = "0" + Opcode2 ;
-									} // for
-								} // if
+								while( Opcode2.length() < 5 ) Opcode2 = "0" + Opcode2 ;
 								
 								record[time].opcode = Pass2Combine( Opcode1, Opcode2 ) ;
 							} // else
@@ -1252,8 +1262,8 @@ class Run{
 			if( N == 1 ) num.set(1) ;
 			if( I == 1 ) num.set(0) ;
 			
-			char s[1] = {0} ;
-			sprintf(s, "%x", num ) ;
+			char s[2] = {0} ;
+			sprintf(s, "%x", (unsigned int)num.to_ulong() ) ;
 			op1[1] = s[0] ;
 			
 			bitset<4>num2(0) ;
@@ -1329,7 +1339,7 @@ class Run{
 			for( int i = 0 ; i < workspace.size() ; i++ ){
 				if( workspace[i][0] == '#' ) I = true ;
 				else if( workspace[i][0] == '@' ) N = true ;
-				else if( workspace[i] == "x" ) X = true ;
+				else if( workspace[i] == "x" || workspace[i] == "X" ) X = true ;
 			} // for
 			
 			if( I == false && N == false ){ //沒有immediate adreesing or indirect addressing就設成SICXE 
@@ -1458,7 +1468,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // FindSymbol
 		
 		bool SetSymbol( string str, int loc ){
@@ -1496,7 +1506,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // SetSymbol
 		
 		bool GetSymbol( string str, string &op ){
@@ -1528,7 +1538,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // GetSymbol
 		
 		bool GetIntSymbol( string str, int &op ){
@@ -1560,7 +1570,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // GetIntSymbol
 		
 		bool FindLiteral( string str ){
@@ -1582,7 +1592,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // FindLiteral
 		
 		bool SetLiteral( string str, int loc ){
@@ -1613,7 +1623,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // SetLiteral
 		
 		bool GetLiteral( string str, string &op ){
@@ -1646,7 +1656,7 @@ class Run{
 				sum = sum % 100 ;
 				run++ ;
 			} // while.
-				
+			return false ;
 		} // GetLiteral
 		
 		bool GetIntLiteral( string str, int &op ){
@@ -1663,6 +1673,7 @@ class Run{
 					set = true ;
 					if( Table7[sum].address >= 0 ){
 						op = Table7[sum].address ;
+						return true ;
 					} // if
 					else{
 						op = -1 ;
@@ -1676,7 +1687,7 @@ class Run{
 				sum = sum % 100 ;
 				run++ ;
 			} // while.
-				
+			return false ;
 		} // GetIntLiteral
 		
 		bool FindPseudo( string str ){
@@ -1860,22 +1871,7 @@ class Run{
 							record[i].opcode[j] = toupper(record[i].opcode[j]) ;
 					} // for
 					
-					int a = record[i].opcode.length()-1 ;
-					string ttemp = "" ;
-					cout << "************" << endl;
-					cout << record[i].opcode << endl;
-					
-					for( int j = 0 ; j < record[i].opcode.length() ; j++ ){
-						cout << record[i].opcode[a] << endl; 
-						ttemp = ttemp + record[i].opcode[a] ;
-						a-- ;
-					} // for
-					cout << ttemp << endl;
-					cout << "---------------" << endl;
-					//record[i].opcode = ttemp ;
-					//cout << record[i].opcode << endl;
-					
-					outfile << ttemp << "\n" ;
+					outfile << record[i].opcode << "\n" ;
 				} // else
 				
 				line = line + 5 ;

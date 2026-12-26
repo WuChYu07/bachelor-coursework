@@ -476,6 +476,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table1.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} //BuildTable1()
 		
 		bool BuildTable2(){
@@ -504,6 +505,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table2.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} // BuildTable2()
 		
 		bool BuildTable3(){
@@ -534,6 +536,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table3.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} //BuildTable3()
 		
 		bool BuildTable4(){
@@ -562,6 +565,7 @@ class BuildTables{
 			
 			if( temp != "" ) Table4.push_back(temp) ;
 			infile.close() ;
+			return true ;
 		} //BuildTable4()
 		
 		void BuildotherTable(){
@@ -677,7 +681,7 @@ class Run{
 				
 				if( temp != "" ) workspace.push_back(temp) ;
 				
-				if( str[str.length()-1] == '\r' || str[str.length()-1] == '\n' ) str.erase(str.end()-1) ;
+				if( str.length() > 0 && ( str[str.length()-1] == '\r' || str[str.length()-1] == '\n' ) ) str.erase(str.end()-1) ;
 				SetFormat() ;
 				/*
 				for( int i = 0 ; i < workspace.size() ; i++ ){
@@ -695,7 +699,7 @@ class Run{
 				else{
 					if( CheckSyntax() ) Pass2() ;
 					else if( workspace[0][0] == '.' ) ;
-					else record[time].opcode = "Erroe Syntax!" ;
+					else record[time].opcode = "Error Syntax!" ;
 					time++ ;
 				} // else
 					
@@ -705,6 +709,7 @@ class Run{
 			pass++ ;
 			
 			infile.close() ;
+			return true ;
 		} // Gettoken()
 		
 		void Pass1(){
@@ -1118,7 +1123,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // FindSymbol
 		
 		bool SetSymbol( string str, int loc ){
@@ -1152,7 +1157,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // SetSymbol
 		
 		bool GetSymbol( string str, string &op ){
@@ -1184,7 +1189,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // GetSymbol
 		
 		bool GetIntSymbol( string str, int &op ){
@@ -1213,7 +1218,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // GetIntSymbol
 		
 		bool FindLiteral( string str ){
@@ -1235,7 +1240,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // FindLiteral
 		
 		bool SetLiteral( string str, int loc ){
@@ -1266,7 +1271,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // SetLiteral
 		
 		bool GetLiteral( string str, string &op ){
@@ -1299,7 +1304,7 @@ class Run{
 				sum = sum % 100 ;
 				run++ ;
 			} // while.
-				
+			return false ;
 		} // GetLiteral
 		
 		bool GetIntLiteral( string str, int &op ){
@@ -1327,7 +1332,7 @@ class Run{
 				sum = sum % 100 ;
 				run++ ;
 			} // while.
-				
+			return false ;
 		} // GetIntLiteral
 		
 		bool FindPseudo( string str ){
@@ -1423,7 +1428,7 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
+			return false ;
 		} // SetReal
 		
 		bool GetReal( string str, string &op ){
@@ -1456,7 +1461,7 @@ class Run{
 				sum = sum % 100 ;
 				run++ ;
 			} // while.
-				
+			return false ;
 		} // GetReal
 		
 		bool GetIntReal( string str, int &op ){
@@ -1485,7 +1490,7 @@ class Run{
 				sum = sum % 100 ;
 				run++ ;
 			} // while.
-				
+			return false ;
 		} // GetIntReal
 		
 		bool FindReal( string str ){
@@ -1511,8 +1516,8 @@ class Run{
 					
 				sum = sum % 100 ;
 			} // while.
-				
-		} // FindSymbol
+			return false ;
+		} // FindReal
 		
 		bool CheckSyntax(){
 			for( int i = 0 ; i < workspace.size() ; i++ ){

@@ -186,7 +186,7 @@ class FCFS{
 			int ts = 0 ;
 			while( num < buffer.size() || !q.empty() ){
 				//把東西放入queue 
-				while( time == buffer[num].arrival ){
+				while( num < buffer.size() && time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
@@ -696,7 +696,7 @@ class SJF{
 			int ts = 0 ;
 			while( num < buffer.size() || !q.empty() ){
 				//把東西放入queue 
-				while( time == buffer[num].arrival ){
+				while( num < buffer.size() && time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
@@ -739,7 +739,7 @@ class SJF{
 						
 						q.erase(q.begin()) ;
 						
-						while( now == buffer[num].arrival ){
+						while( num < buffer.size() && now == buffer[num].arrival ){
 							q.push_back(buffer[num]) ;
 							num++ ;
 						} // while
@@ -973,7 +973,7 @@ class SRTF{
 			int last = 0 ;
 			while( num < buffer.size() || !q.empty() ){
 				//把東西放入queue 
-				while( time == buffer[num].arrival ){
+				while( num < buffer.size() && time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
@@ -1033,7 +1033,7 @@ class SRTF{
 						
 						q.erase(q.begin()) ;
 						/*
-						while( now == buffer[num].arrival ){
+						while( num < buffer.size() && now == buffer[num].arrival ){
 							q.push_back(buffer[num]) ;
 							num++ ;
 						} // while
@@ -1263,7 +1263,7 @@ class HRRN{
 			int ts = 0 ;
 			while( num < buffer.size() || !q.empty() ){
 				//把東西放入queue 
-				while( time == buffer[num].arrival ){
+				while( num < buffer.size() && time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
@@ -1305,7 +1305,7 @@ class HRRN{
 						
 						q.erase(q.begin()) ;
 						
-						while( now == buffer[num].arrival ){
+						while( num < buffer.size() && now == buffer[num].arrival ){
 							q.push_back(buffer[num]) ;
 							num++ ;
 						} // while
@@ -1494,6 +1494,7 @@ class PPRR{
 			else if( num == 33 ) return "X" ;
 			else if( num == 34 ) return "Y" ;
 			else if( num == 35 ) return "Z" ;
+			else return "\0" ;
 		}
 		
 		void bubblesort(){
@@ -1551,7 +1552,7 @@ class PPRR{
 			int last = 0 ;
 			while( num < buffer.size() || !q.empty() ){
 				//把東西放入queue 
-				while( time == buffer[num].arrival ){
+				while( num < buffer.size() && time == buffer[num].arrival ){
 					q.push_back(buffer[num]) ;
 					num++ ;
 				} // while
@@ -1633,7 +1634,7 @@ class PPRR{
 						
 						q.erase(q.begin()) ;
 						int now = time+1 ;
-						while( now == buffer[num].arrival ){
+						while( num < buffer.size() && now == buffer[num].arrival ){
 							q.push_back(buffer[num]) ;
 							num++ ;
 						} // while
@@ -1675,7 +1676,7 @@ class ALL{
 	HRRN hr ;
 	PPRR p ;
 	string name ;
-	int mode, timeslice ;
+	int mode = 0, timeslice = 0 ;
 	vector<Data> buffer ;
 	public:
 		bool Read( string name ){
@@ -1719,7 +1720,7 @@ class ALL{
 		void Run(){
 			cout << "Please Enter File Name: " ;
 			cin >> name ;
-			Read(name) ;
+			if( !Read(name) ) return ;
 			
 			if( mode == 1 ){
 				f.Main(name) ;

@@ -68,9 +68,8 @@ double Rounding( double num, int index ) {// 四捨五入用
   } // if
 
   if ( index >= 0 ) {
-    int multiplier;
-    multiplier = pow( 10, index );
-    num = ( int ) ( num * multiplier + 0.5 ) / ( multiplier * 1.0 );
+    double multiplier = pow( 10, index ) ;
+    num = floor( num * multiplier + 0.5 ) / multiplier ; // 不轉成int，避免大數字溢位 
   } // if
 
   if ( isNegative ) num = -num ;
@@ -133,8 +132,8 @@ string TypeCheck( string str, Token & token ) { // 確認type
 		if( isFloat ){
 		  double temp = atof( str.c_str() ) ;
 		  temp = Rounding( temp, 3 ) ;
-          char ans[20] ;
-          sprintf( ans, "%.*f", 3, temp ) ;
+          char ans[400] ;
+          snprintf( ans, sizeof(ans), "%.*f", 3, temp ) ;
           str = ans ;
           if( str[0] == '.' ) str = "0" + str ;
           //cout << "FLOAT-------------" << str << endl;
@@ -181,7 +180,7 @@ bool Parameter( char Char, bool & quote, bool & comment, bool & ChangeLine, int 
       return false ;
     } // else if
     else if ( quote && Char == ';' ) return true ; 
-    else { // 沒有註解的情況oint下遇到括號 
+    else { // 沒有註解的情況下遇到括號 
       if ( Char == ';' ) comment = true ;  
       else if ( Char == '\n' ) ChangeLine = true ;
         
@@ -731,7 +730,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
     if ( alpha == '' ) { // eof
       eof = true ;
-      if ( qte == true ) { // 在有引號的情況oint下遇到eof
+      if ( qte == true ) { // 在有引號的情況下遇到eof
         err = 3 ;
         return temp ; 
       } // if
@@ -913,7 +912,7 @@ Token GetToken( vector<Token> a, int & line, int & column, int & err, bool & eof
 
  
   eof = true ;
-  if ( qte == true ) { // 在有引號的情況oint下遇到eof
+  if ( qte == true ) { // 在有引號的情況下遇到eof
     err = 3 ;
     return temp ; 
   } // if
@@ -1581,19 +1580,19 @@ NodePtr Cons( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int & e
     //cout << "CONS--------------------------1" << endl ;
     Node * Left = ProcessFunc( FuncNodes[0], FuncName, error, local_table, FuncType ) ; //會retrun一個節點 
     if ( error == 0 ){
-      //如oint果左節點工作成功，就copy下來 
+      //如果左節點工作成功，就copy下來 
       temp->left = CopyNode( Left ) ; 
       temp->left->parent = temp ;
 	} // if
-	else  return Left ; //如oint果這個節點的工作不正常就return掉
+	else  return Left ; //如果這個節點的工作不正常就return掉
 	//cout << "CONS--------------------------2" << endl ;
     Node * Right = ProcessFunc( FuncNodes[1], FuncName, error, local_table, FuncType ) ;
     if ( error == 0 ) {
-      //如oint果右節點工作成功，就copy下來  
+      //如果右節點工作成功，就copy下來  
       temp->right = CopyNode( Right )  ;   
       temp->right->parent = temp ;	
 	} // if
-	else return Right ; //如oint果這個節點的工作不正常就return掉 
+	else return Right ; //如果這個節點的工作不正常就return掉 
 	//cout << "CONS--------------------------3" << endl ;
     return temp ;
   } // if
@@ -1812,7 +1811,7 @@ NodePtr IsInt( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int & 
   	  temp->left = NULL ;
   	  temp->right = NULL ;
   	  temp->parent = NULL ;
-  	  if( node->left == NULL && node->right == NULL && node->type == "INT" ) temp->name = "#t", temp->type = "SYMBL" ;
+  	  if( node->left == NULL && node->right == NULL && node->type == "INT" ) temp->name = "#t", temp->type = "SYMBOL" ;
   	  else temp->name = "nil", temp->type = "NIL" ;
   	  
   	  return temp ;
@@ -1949,19 +1948,6 @@ NodePtr IsSymbol( Node * head, string & FuncName, vector<NodePtr> FuncNodes, int
   } // else
 } // IsStirng()
 
-void ftoa( float num, int precision, char *str, string & type ) {
-  char temp[20] ;
-  bool isFloat = false ;
-  sprintf( temp, "%g", num ) ;
-  string ttemp = temp ;
-  for( int i = 0 ; i < ttemp.size() ; i++ ){
-    if( ttemp[i] == '.' ) isFloat = true ; 
-  } // for
-	
-  if( isFloat ) type = "FLOAT", sprintf( str, "%.*f", precision, num ) ;
-  else type = "INT", sprintf( str, "%g", num ) ;
-} // ftoa
-
 NodePtr Add( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & error, vector<Table> local_table ){
   string FuncType = "\0" ;
   if( FuncNodes.size() < 2 ){
@@ -1970,23 +1956,23 @@ NodePtr Add( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
   } // if
   else{
   	Node * node ;
-  	float sum = 0 ;
+  	double sum = 0 ;
   	bool IfFloat = false ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
   	  if( error == 0 ){
   	  	if( i == 0 ){
   	  	  	if( node->type == "FLOAT" ) IfFloat = true ;
-  	  	  	float num = atof( node->name.c_str() ) ;
+  	  	  	double num = atof( node->name.c_str() ) ;
   	  	    sum = num ;
 		} // if
   	  	else if( node->left == NULL && node->right == NULL && node->type == "INT" ){
-  	  	  float num = atof( node->name.c_str() ) ;
+  	  	  double num = atof( node->name.c_str() ) ;
   	  	  sum = sum + num ;
 		} // if
 		else if( node->left == NULL && node->right == NULL && node->type == "FLOAT" ){
 		  IfFloat = true ;
-		  float num = atof( node->name.c_str() ) ;
+		  double num = atof( node->name.c_str() ) ;
   	  	  sum = sum + num ;
 		} // else if
 		else {
@@ -1998,17 +1984,16 @@ NodePtr Add( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & err
 	  
 	} // for
 	
-	char ans[20] ;
+	char ans[400] ;
 	Node *temp = new Node ;
 	temp->left = NULL ;
 	temp->right = NULL ;
 	temp->parent = NULL ;
 	
-	sum = Rounding( sum, 3 ) ;
-	if( IfFloat ) temp->type = "FLOAT", sprintf( ans, "%.*f", 3, sum ) ;
+	if( IfFloat ) temp->type = "FLOAT", snprintf( ans, sizeof(ans), "%.*f", 3, Rounding( sum, 3 ) ) ;
 	else{
-	  int tsum = sum ;
-	  temp->type = "INT", sprintf( ans, "%d", tsum ) ;
+	  long long tsum = sum ;
+	  temp->type = "INT", snprintf( ans, sizeof(ans), "%lld", tsum ) ;
 	} // else
 	temp->name = ans ;
 	return temp ;
@@ -2023,23 +2008,23 @@ NodePtr Minus( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & e
   } // if
   else{
   	Node * node ;
-  	float sum = 0 ;
+  	double sum = 0 ;
   	bool IfFloat = false ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
   	  if( error == 0 ){
   	  	if( i == 0 ){
   	  	  	if( node->type == "FLOAT" ) IfFloat = true ;
-  	  	  	float num = atof( node->name.c_str() ) ;
+  	  	  	double num = atof( node->name.c_str() ) ;
   	  	    sum = num ;
 		} // if
   	  	else if( node->left == NULL && node->right == NULL && node->type == "INT" ){
-  	  	  float num = atof( node->name.c_str() ) ;
+  	  	  double num = atof( node->name.c_str() ) ;
   	  	  sum = sum - num ;
 		} // if
 		else if( node->left == NULL && node->right == NULL && node->type == "FLOAT" ){
 		  IfFloat = true ;
-		  float num = atof( node->name.c_str() ) ;
+		  double num = atof( node->name.c_str() ) ;
   	  	  sum = sum - num ;
 		} // else if
 		else {
@@ -2050,17 +2035,16 @@ NodePtr Minus( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & e
 	  else return node ;
 	} // for
 	
-	char ans[20] ;
+	char ans[400] ;
 	Node *temp = new Node ;
 	temp->left = NULL ;
 	temp->right = NULL ;
 	temp->parent = NULL ;
 	//cout << sum << endl;
-	sum = Rounding( sum, 3 ) ;
-	if( IfFloat ) temp->type = "FLOAT", sprintf( ans, "%.*f", 3, sum ) ;
+	if( IfFloat ) temp->type = "FLOAT", snprintf( ans, sizeof(ans), "%.*f", 3, Rounding( sum, 3 ) ) ;
 	else{
-	  int tsum = sum ;
-	  temp->type = "INT", sprintf( ans, "%d", tsum ) ;
+	  long long tsum = sum ;
+	  temp->type = "INT", snprintf( ans, sizeof(ans), "%lld", tsum ) ;
 	} // else
 	temp->name = ans ;
 	return temp ;
@@ -2075,7 +2059,7 @@ NodePtr Multiple( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int 
   } // if
   else{
   	Node * node ;
-  	float sum = 0 ;
+  	double sum = 0 ;
   	bool IfFloat = false ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
@@ -2083,16 +2067,16 @@ NodePtr Multiple( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int 
   	  	if( node->left == NULL && node->right == NULL && ( node->type == "INT" || node->type == "FLOAT" ) ){
   	  	  if( i == 0 ){
   	  	  	if( node->type == "FLOAT" ) IfFloat = true ;
-  	  	  	float num = atof( node->name.c_str() ) ;
+  	  	  	double num = atof( node->name.c_str() ) ;
   	  	    sum = num ;
 		  } // if
 		  else if( node->type == "INT" ){
-  	  	    float num = atof( node->name.c_str() ) ;
+  	  	    double num = atof( node->name.c_str() ) ;
   	  	    sum = sum * num ;
 	  	  } // else if
 		  else if( node->type == "FLOAT" ){
 		    IfFloat = true ;
-		    float num = atof( node->name.c_str() ) ;
+		    double num = atof( node->name.c_str() ) ;
   	  	    sum = sum * num ;
 		  } // else if
 	    } // if
@@ -2104,17 +2088,16 @@ NodePtr Multiple( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int 
 	  else return node ;
 	} // for
 	
-	char ans[20] ;
+	char ans[400] ;
 	Node *temp = new Node ;
 	temp->left = NULL ;
 	temp->right = NULL ;
 	temp->parent = NULL ;
 	
-	sum = Rounding( sum, 3 ) ;
-	if( IfFloat ) temp->type = "FLOAT", sprintf( ans, "%.*f", 3, sum ) ;
+	if( IfFloat ) temp->type = "FLOAT", snprintf( ans, sizeof(ans), "%.*f", 3, Rounding( sum, 3 ) ) ;
 	else{
-	  int tsum = sum ;
-	  temp->type = "INT", sprintf( ans, "%d", tsum ) ;
+	  long long tsum = sum ;
+	  temp->type = "INT", snprintf( ans, sizeof(ans), "%lld", tsum ) ;
 	} // else
 	temp->name = ans ;
 	
@@ -2130,7 +2113,7 @@ NodePtr Division( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int 
   } // if
   else{
   	Node * node ;
-  	float sum = 0 ;
+  	double sum = 0 ;
   	bool IfFloat = false ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
@@ -2138,20 +2121,20 @@ NodePtr Division( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int 
   	  	if( node->left == NULL && node->right == NULL && ( node->type == "INT" || node->type == "FLOAT" ) ){
   	  	  if( i == 0 ){
   	  	  	if( node->type == "FLOAT" ) IfFloat = true ;
-  	  	  	float num = atof( node->name.c_str() ) ;
+  	  	  	double num = atof( node->name.c_str() ) ;
   	  	    sum = num ;
 		  } // if
-		  else if( node->name == "0" ) {
+		  else if( atof( node->name.c_str() ) == 0 ) { // 0跟0.0都不能除 
 		  	FuncName = "/", error = 4 ;
 		  	return node ;
 		  } // else if
 		  else if( node->type == "INT" ){
-  	  	    float num = atof( node->name.c_str() ) ;
+  	  	    double num = atof( node->name.c_str() ) ;
   	  	    sum = sum / num ;
 	  	  } // else if
 		  else if( node->type == "FLOAT" ){
 		    IfFloat = true ;
-		    float num = atof( node->name.c_str() ) ;
+		    double num = atof( node->name.c_str() ) ;
   	  	    sum = sum / num ;
 		  } // else if
 	    } // if
@@ -2163,17 +2146,16 @@ NodePtr Division( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int 
 	  else return node ;
 	} // for
 	
-	char ans[20] ;
+	char ans[400] ;
 	Node *temp = new Node ;
 	temp->left = NULL ;
 	temp->right = NULL ;
 	temp->parent = NULL ;
 	//cout << sum << endl;
-	sum = Rounding( sum, 3 ) ;
-	if( IfFloat ) temp->type = "FLOAT", sprintf( ans, "%.*f", 3, sum ) ;
+	if( IfFloat ) temp->type = "FLOAT", snprintf( ans, sizeof(ans), "%.*f", 3, Rounding( sum, 3 ) ) ;
 	else{
-	  int tsum = sum ;
-	  temp->type = "INT", sprintf( ans, "%d", tsum ) ;
+	  long long tsum = sum ;
+	  temp->type = "INT", snprintf( ans, sizeof(ans), "%lld", tsum ) ;
 	} // else
 	temp->name = ans ;
 	
@@ -2247,7 +2229,7 @@ NodePtr Bigger( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
   } // if
   else{
   	Node * node ;
-  	float num = 0 ;
+  	double num = 0 ;
   	bool ANS = true ;
   	//cout << "--------------" << FuncNodes.size() << endl;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
@@ -2259,7 +2241,7 @@ NodePtr Bigger( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
   	      //cout << "BIGGER--------------------" << node->name << endl;
   	      if( i == 0 ) num = atof( node->name.c_str() ) ;
   	      else{
-  	      	float temp = atof( node->name.c_str() ) ;
+  	      	double temp = atof( node->name.c_str() ) ;
   	        if( num > temp ) num = temp ;
   	        else ANS = false ;
 		  } // else
@@ -2288,7 +2270,7 @@ NodePtr Bigger( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & 
 NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, vector<Table> local_chart ) {
                 
   string func_num = "\0" ;
-  float now = 0.0 ; // 現在手上的數字 
+  double now = 0.0 ; // 現在手上的數字 
   bool result = false ; // 是否符合要求 
   //cout << "=============================" << N_list.size() << endl;
   Node * tmp = new Node ;
@@ -2301,8 +2283,10 @@ NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
   } // if
   else {
     Node * arg = NULL ;
+    vector<NodePtr> args ; // 先算好存起來，每個參數只算一次 
     for ( int i = 0; i <= N_list.size() - 1 && result == false ; i++ ) { // 檢查type
       arg = ProcessFunc( N_list[i], Fname, err, local_chart, func_num ) ;
+      args.push_back( arg ) ;
       if ( err != 0 ) {
         return arg ;
       } // if
@@ -2317,7 +2301,7 @@ NodePtr Bigger( Node * head, string & Fname, vector<NodePtr> N_list, int & err, 
     } // for
 
     for ( int i = 0; i <= N_list.size() - 1 && result == false ; i++ ) { 
-      arg = ProcessFunc( N_list[i], Fname, err, local_chart, func_num ) ;
+      arg = args[i] ;
       //cout << i << " " << arg->name << endl;
       if ( err != 0 ) {
         return arg ;
@@ -2374,7 +2358,7 @@ NodePtr BiggerEqual( Node * head, string &FuncName, vector<NodePtr> FuncNodes, i
   } // if
   else{
   	Node * node ;
-  	float num = 0 ;
+  	double num = 0 ;
   	bool ANS = true ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
@@ -2382,7 +2366,7 @@ NodePtr BiggerEqual( Node * head, string &FuncName, vector<NodePtr> FuncNodes, i
   	    if( node->left == NULL && node->right == NULL && ( node->type == "INT" || node->type == "FLOAT" ) ){
   	      if( i == 0 ) num = atof( node->name.c_str() ) ;
   	      else{
-  	      	float temp = atof( node->name.c_str() ) ;
+  	      	double temp = atof( node->name.c_str() ) ;
   	        if( num >= temp ) num = temp ;
   	        else ANS = false ;
 		  } // else
@@ -2413,7 +2397,7 @@ NodePtr Less( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & er
   } // if
   else{
   	Node * node ;
-  	float num = 0 ;
+  	double num = 0 ;
   	bool ANS = true ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
@@ -2421,7 +2405,7 @@ NodePtr Less( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & er
   	    if( node->left == NULL && node->right == NULL && ( node->type == "INT" || node->type == "FLOAT" ) ){
   	      if( i == 0 ) num = atof( node->name.c_str() ) ;
   	      else{
-  	      	float temp = atof( node->name.c_str() ) ;
+  	      	double temp = atof( node->name.c_str() ) ;
   	        if( num < temp ) num = temp ;
   	        else ANS = false ;
 		  } // else
@@ -2452,7 +2436,7 @@ NodePtr LessEqual( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int
   } // if
   else{
   	Node * node ;
-  	float num = 0 ;
+  	double num = 0 ;
   	bool ANS = true ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
@@ -2460,7 +2444,7 @@ NodePtr LessEqual( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int
   	    if( node->left == NULL && node->right == NULL && ( node->type == "INT" || node->type == "FLOAT" ) ){
   	      if( i == 0 ) num = atof( node->name.c_str() ) ;
   	      else{
-  	      	float temp = atof( node->name.c_str() ) ;
+  	      	double temp = atof( node->name.c_str() ) ;
   	        if( num <= temp ) num = temp ;
   	        else ANS = false ;
 		  } // else
@@ -2491,7 +2475,7 @@ NodePtr Equal( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & e
   } // if
   else{
   	Node * node ;
-  	float num = 0 ;
+  	double num = 0 ;
   	bool ANS = true ;
   	for( int i = 0 ; i < FuncNodes.size() ; i++ ){
   	  node = ProcessFunc( FuncNodes[i], FuncName, error, local_table, FuncType ) ;
@@ -2499,7 +2483,7 @@ NodePtr Equal( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & e
   	    if( node->left == NULL && node->right == NULL && ( node->type == "INT" || node->type == "FLOAT" ) ){
   	      if( i == 0 ) num = atof( node->name.c_str() ) ;
   	      else{
-  	      	float temp = atof( node->name.c_str() ) ;
+  	      	double temp = atof( node->name.c_str() ) ;
   	        if( num == temp ) num = temp ;
   	        else ANS = false ;
 		  } // else
@@ -2556,8 +2540,6 @@ NodePtr StringAppend ( Node * head, string & FuncName, vector<NodePtr> FuncNodes
 	temp->name = ans ;
 	temp->type = "STRING" ;
 	
-	if( temp->left != NULL ) cout << "1!!!!!!!!!!!!!!!!!!!!" << endl;
-	if( temp->right != NULL ) cout << "2!!!!!!!!!!!!!!!!!!!" << endl;
 	return temp ;
   } // else
 } // StringAppend ()
@@ -2835,7 +2817,7 @@ NodePtr Cond( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & er
   	  	return head ;
 	  } // if
   	  else{
-  	  	//如oint果是樹也就是list就去檢查裡面有沒有東西 
+  	  	//如果是樹也就是list就去檢查裡面有沒有東西 
   	  	vector<NodePtr> part ;
   	  	GetContent( FuncNodes[i], part, error ) ;
   	  	if( part.size() == 0 ) {
@@ -2918,7 +2900,7 @@ NodePtr Cond( Node * head, string &FuncName, vector<NodePtr> FuncNodes, int & er
 	else return ans ;
   } // if
   else {
-  	error = 1 ;
+  	error = 2 ; // (cond)後面沒東西算格式錯誤 
   	return head ;
   } // else
 } // Cond()
@@ -3142,7 +3124,7 @@ NodePtr FuncTable( string str, string & FuncType ) { // 已存在的func
   } // else if
   else if ( str == "verbose?" || str == "#<procedure verbose?>" ) {
     FuncType = "VERB?" ;
-    ans->name = "#<procedure verbose?" ;
+    ans->name = "#<procedure verbose?>" ;
     return ans ;
   } // else if
   else if ( FuncType == "DEFINEDFUNC" ) return ans ;
@@ -4455,11 +4437,11 @@ void PrintErr_token( vector<Token> & node, int error, int line, int column ) { /
   int pos = node.size() - 1 ;
 
   if ( error == 1 ) {
-    cout << "ERROR (unexpected node) : atom or '(' expected when node at Line " << node[pos].line ;
+    cout << "ERROR (unexpected token) : atom or '(' expected when token at Line " << node[pos].line ;
     cout << " Column " << node[pos].start << " is >>" << node[pos].name << "<<" << endl ; 
   } // if
   else if ( error == 2 ) {
-    cout << "ERROR (unexpected node) : ')' expected when node at Line " << node[pos].line  ;
+    cout << "ERROR (unexpected token) : ')' expected when token at Line " << node[pos].line  ;
     cout << " Column " << node[pos].start << " is >>" << node[pos].name << "<<" << endl ; 
   } // else if
   else if ( error == 3 ) {
@@ -4472,7 +4454,7 @@ void PrintErr_token( vector<Token> & node, int error, int line, int column ) { /
 
 int main() {
   int error = 0, line = 1, column = 1 ; // error->錯誤代碼, line->行數, column->第幾個字元
-  int count = 0, ErrorFunc = 0 ; // count->建樹計oint數器 , ErrorFunc->function版錯誤代碼,FuncType->func代號 
+  int count = 0, ErrorFunc = 0 ; // count->建樹計數器 , ErrorFunc->function版錯誤代碼,FuncType->func代號 
   bool eof = false, dot = false, ChangeLine = false ; // eof->eof是否出現, dot->建樹時是否遇到點
   bool exit = false, Newline = false ; // exit->是否是用EXIT結束  
   NodePtr head = NULL, parent = NULL ; // head->每棵樹的開頭, parent->每個子結點的父子樹位置 
@@ -4523,11 +4505,7 @@ int main() {
 		  //cout << workspace[0].name << " " << workspace[0].type << endl ;
           if ( workspace[0].type != "SYMBOL" || IsInTable( table, workspace[0].name, tposition, FuncType ) ) {
           	if( workspace[0].type == "FLOAT" ){
-          	  float num = atof( workspace[0].name.c_str() ) ;
-          	  char temp[20] ;
-          	  string nothing ;
-          	  ftoa( num, 3, temp, nothing ) ;
-          	  cout << temp << endl ;
+          	  cout << workspace[0].name << endl ; // TypeCheck()已經轉成小數三位 
 			} // if
             else if ( workspace[0].type != "STRING" && workspace[0].type != "SYMBOL" ) 
               cout << workspace[0].name << "\n" ;

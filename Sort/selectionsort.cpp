@@ -6,7 +6,7 @@ class Selectionsort{
 	/*
 	Selection sort:選擇最大或最小的放在首位或尾位(最差的)，優點不需要搬動太多
 	Worst case(順序顛到) comparsion/move: O(n^2) /O(n)
-	Best case(排好順序) comparsion/move: O(n)/O(n), if ( largest != latest ) swap();=>O(1)
+	Best case(排好順序) comparsion/move: O(n^2)/O(n), if ( largest != latest ) swap();=>O(1)
 	*/
 
 	int A[10] = { 2, 4, 8, 10, 1, 3, 5, 7, 9, 0 } ;

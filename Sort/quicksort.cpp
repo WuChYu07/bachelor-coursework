@@ -20,7 +20,7 @@ class Quicksort{
 
 	int A[10] = { 2, 4, 8, 10, 10, 3, 5, 7, 9, 0 } ;
 	int n = 10 ;
-	int first = 0, last = 10 ;
+	int first = 0, last = 9 ;
 	public:
 		void Callquicksort(){
 			quicksort( A, first, last ) ;

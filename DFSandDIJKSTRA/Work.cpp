@@ -26,21 +26,22 @@ class DFS{
 		    vector<bool> visited(vertices, false) ;
 		    stack<int> stack;
 		
-		    visited[0] = true;
+		    if( vertices == 0 ) return ;
 		    stack.push(0);
 			
 		    while (!stack.empty()) {
 		        int currentVertex = stack.top() ;
-		        ans.push_back(currentVertex) ;
 		        stack.pop() ;
+		        
+		        // 取出時才標記已拜訪，這樣印出來的才是真正的DFS順序 
+		        if ( visited[currentVertex] ) continue ;
+		        visited[currentVertex] = true ;
+		        ans.push_back(currentVertex) ;
 					
 		        for ( int i = 0 ; i < Vlist[currentVertex].p.size() ; i++ ) {
 		        	int adjacentVertex = Vlist[currentVertex].p[i].destination ;
 		        	//cout << Vlist[currentVertex].p[i].destination << endl;
-		            if ( !visited[adjacentVertex] ) {
-		                visited[adjacentVertex] = true ;
-		                stack.push(adjacentVertex) ;
-		            } // if
+		            if ( !visited[adjacentVertex] ) stack.push(adjacentVertex) ;
 		        } // for
 		    } // while
 		    
@@ -56,7 +57,7 @@ class DFS{
 			//cout << ans.size() << endl ;
 			for( int i = 0 ; i < ans.size() ; i++ ){
 				if( i == 0 ) cout << "S " ;
-				else if( ans[i] == ans.size()-1 ) cout << ">> D " ;
+				else if( ans[i] == Vlist.size()-1 ) cout << ">> D " ;
 				else cout << ">> V" << ans[i] << " " ;
 			} // for
 			
@@ -71,6 +72,7 @@ class DJK{
 		    int numVertices = Vlist.size();
 		    vector<int> distance(numVertices, INT_MAX);  // 記錄從起點到每個節點的距離
 		    vector<bool> visited(numVertices, false);     // 記錄節點是否已訪問
+		    if( numVertices == 0 ) return distance ;
 		
 		    distance[0] = 0;  // 從起點到自己的距離為0
 		
@@ -109,7 +111,11 @@ class DJK{
 		void Display(){
 			cout << endl << "DIJKSTRA: " << endl ;
 			for( int i = 0 ;  i < ShortestPath.size() ; i++ ){
-				if( i == 0 )
+				if( ShortestPath[i] == INT_MAX ){ // 從起點走不到 
+					if( i == Vlist.size() - 1 ) cout << "Node D is unreachable from node S" << endl;
+					else cout << "Node V" << i << " is unreachable from node S" << endl;
+				} // if
+				else if( i == 0 )
 					cout << "Shortest distance from node S" << " to node S" << " = " << ShortestPath[i] << endl;
 				else if( i == Vlist.size() - 1 )
 					cout << "Shortest distance from node S" << " to node D" << " = " << ShortestPath[i] << endl;
@@ -137,6 +143,10 @@ class Run{
             	return false ;
 			} // if
 			else{
+				// 讀新檔案前先清掉上一個檔案的資料 
+				Vlist.clear() ;
+				workspace.clear() ;
+				Vinfo.clear() ;
 				int time = 0 ;				
 				while( getline(infile,temp) ) {
 					string currentInstance = "";
@@ -264,7 +274,7 @@ class Run{
 				for( int j = 0 ; j < workspace[i].size() ; j++ ) {
 					//cout << j << "~~~~~~~~~~~~" << workspace[i][j] << endl ;
 					string tt = workspace[i][j] ;
-					char IO ;
+					char IO = 0 ;
 					for( int k = 0 ; k < tt.length() ; k++ ){
 						if( tt[k] == ')' ) IO = tt[k-1], k = tt.length() ;
 					} // for
@@ -291,7 +301,7 @@ class Run{
 						
 						int dest = Find(name) ;
 						//cout << name << "****************" << weight << "*****************" << dest << endl ;	
-						AddEdge(i, dest, weight ) ;
+						if( dest != -1 ) AddEdge(i, dest, weight ) ;
 					} // if 
 					
 				} // for
@@ -324,6 +334,8 @@ class Run{
 					if( NAME == name && IO == 'i' ) return i ;
 				} // for
 			} // for
+			
+			return -1 ; // 沒有任何節點接這條線 
 		} // Find()
 		
 		void AddEdge( int start, int dest, int weight ){

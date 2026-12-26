@@ -26,7 +26,7 @@ class Shellsort{
 					int loc = unsorted ;
 					int nextitem = A[unsorted] ;
 					cout << loc << "*****************************"<< nextitem << endl;
-					for( ; ( loc >= h ) && ( A[loc-1] > nextitem ) ; loc = loc - h ){
+					for( ; ( loc >= h ) && ( A[loc-h] > nextitem ) ; loc = loc - h ){
 						A[loc] = A[loc-h] ;
 						Display() ;
 					} // for
